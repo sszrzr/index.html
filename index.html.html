@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révisions Malak – Économie Terminale STMG</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --bg4: #22222f;
+    --border: #2e2e42;
+    --text: #e8e8f0;
+    --text2: #9898b0;
+    --text3: #6060780;
+    --accent: #7c6df0;
+    --accent2: #a855f7;
+    --accent3: #22d3ee;
+    --accent4: #f472b6;
+    --green: #34d399;
+    --yellow: #fbbf24;
+    --red: #f87171;
+    --orange: #fb923c;
+    --r: 12px;
+    --r2: 8px;
+    --shadow: 0 4px 24px rgba(124,109,240,0.12);
+    --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; overflow-x:hidden; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:var(--bg2); }
+  ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:3px; }
+
+  /* HEADER */
+  header {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,10,15,0.85); backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    padding:0 24px; height:60px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo { font-size:15px; font-weight:700; letter-spacing:-.3px; }
+  .logo span { color:var(--accent); }
+  .progress-bar { position:fixed; top:60px; left:0; right:0; height:2px; background:var(--border); z-index:99; }
+  .progress-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); width:0%; transition:width .3s; }
+
+  /* NAV HAMBURGER */
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+  .hamburger span { display:block; width:22px; height:2px; background:var(--text); border-radius:2px; transition:.3s; }
+
+  /* SIDEBAR */
+  .sidebar {
+    position:fixed; left:0; top:60px; bottom:0; width:260px;
+    background:var(--bg2); border-right:1px solid var(--border);
+    overflow-y:auto; z-index:90; padding:16px 0;
+    transition:transform .3s;
+  }
+  .sidebar-section { padding:6px 16px 4px; font-size:11px; font-weight:600; color:var(--text2); text-transform:uppercase; letter-spacing:.8px; }
+  .sidebar a {
+    display:flex; align-items:center; gap:10px;
+    padding:9px 16px; font-size:13.5px; color:var(--text2);
+    text-decoration:none; border-radius:0; cursor:pointer;
+    transition:all .15s; border-left:2px solid transparent;
+  }
+  .sidebar a:hover, .sidebar a.active { color:var(--text); background:var(--bg3); border-left-color:var(--accent); }
+  .sidebar a .icon { width:18px; text-align:center; opacity:.7; }
+
+  /* MAIN */
+  main { margin-left:260px; padding-top:60px; min-height:100vh; }
+  .page { display:none; padding:32px; max-width:900px; animation:fadeIn .25s ease; }
+  .page.active { display:block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* HERO */
+  .hero { text-align:center; padding:60px 24px 48px; }
+  .hero-tag { display:inline-block; padding:4px 14px; background:rgba(124,109,240,.15); color:var(--accent); border-radius:20px; font-size:12px; font-weight:600; letter-spacing:.5px; margin-bottom:20px; border:1px solid rgba(124,109,240,.3); }
+  .hero h1 { font-size:clamp(28px,5vw,52px); font-weight:800; letter-spacing:-1.5px; line-height:1.1; margin-bottom:8px; }
+  .hero h1 .name { background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent4)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { color:var(--text2); font-size:16px; margin-top:16px; }
+  .hero-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-top:36px; }
+  .hero-card { background:var(--bg2); border:1px solid var(--border); border-radius:var(--r); padding:18px 16px; cursor:pointer; transition:all .2s; text-align:center; }
+  .hero-card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:var(--shadow); }
+  .hero-card .emoji { font-size:24px; margin-bottom:8px; }
+  .hero-card .title { font-size:13px; font-weight:600; }
+  .hero-card .sub { font-size:12px; color:var(--text2); margin-top:2px; }
+
+  /* HEADINGS */
+  h2 { font-size:22px; font-weight:700; letter-spacing:-.4px; margin-bottom:6px; }
+  h3 { font-size:16px; font-weight:600; margin-bottom:10px; color:var(--text); }
+  .page-header { margin-bottom:28px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+  .page-header p { color:var(--text2); font-size:14px; margin-top:6px; }
+
+  /* TAGS */
+  .tag { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:20px; font-size:11.5px; font-weight:600; }
+  .tag.purple { background:rgba(124,109,240,.15); color:var(--accent); border:1px solid rgba(124,109,240,.25); }
+  .tag.cyan { background:rgba(34,211,238,.12); color:var(--accent3); border:1px solid rgba(34,211,238,.2); }
+  .tag.green { background:rgba(52,211,153,.12); color:var(--green); border:1px solid rgba(52,211,153,.2); }
+  .tag.yellow { background:rgba(251,191,36,.12); color:var(--yellow); border:1px solid rgba(251,191,36,.2); }
+  .tag.red { background:rgba(248,113,113,.12); color:var(--red); border:1px solid rgba(248,113,113,.2); }
+  .tag.orange { background:rgba(251,146,60,.12); color:var(--orange); border:1px solid rgba(251,146,60,.2); }
+
+  /* CHAPTERS GRID */
+  .chapters-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; margin-bottom:20px; }
+  .chapter-card {
+    background:var(--bg2); border:1px solid var(--border); border-radius:var(--r);
+    padding:18px; cursor:pointer; transition:all .2s; position:relative; overflow:hidden;
+  }
+  .chapter-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transform:scaleX(0); transition:.2s; }
+  .chapter-card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:var(--shadow); }
+  .chapter-card:hover::before { transform:scaleX(1); }
+  .chapter-card .num { font-size:11px; color:var(--text2); font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
+  .chapter-card .ctitle { font-size:14px; font-weight:700; margin:6px 0 4px; }
+  .chapter-card .cdesc { font-size:12px; color:var(--text2); line-height:1.5; }
+
+  /* FICHE CONTENT */
+  .fiche { background:var(--bg2); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; }
+  .fiche-header { padding:20px 24px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; }
+  .fiche-back { background:none; border:1px solid var(--border); color:var(--text2); padding:6px 14px; border-radius:var(--r2); cursor:pointer; font-size:13px; transition:.15s; }
+  .fiche-back:hover { color:var(--text); border-color:var(--accent); }
+  .fiche-body { padding:24px; }
+  .fiche-section { margin-bottom:28px; }
+  .fiche-section-title { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--accent); margin-bottom:14px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .def-box { background:var(--bg3); border-left:3px solid var(--accent); border-radius:0 var(--r2) var(--r2) 0; padding:14px 16px; margin-bottom:10px; }
+  .def-box strong { display:block; font-size:13.5px; margin-bottom:3px; }
+  .def-box p, .def-box span { font-size:13px; color:var(--text2); line-height:1.6; }
+  .mecanism-box { background:var(--bg3); border:1px solid var(--border); border-radius:var(--r2); padding:14px 16px; margin-bottom:10px; }
+  .mecanism-box .label { font-size:11px; font-weight:700; color:var(--accent3); text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+  .keywords-grid { display:flex; flex-wrap:wrap; gap:8px; }
+  .kw { background:var(--bg3); border:1px solid var(--border); border-radius:20px; padding:5px 14px; font-size:13px; cursor:default; transition:.15s; }
+  .kw:hover { border-color:var(--accent2); background:rgba(168,85,247,.1); }
+  .example-box { background:rgba(52,211,153,.06); border:1px solid rgba(52,211,153,.2); border-radius:var(--r2); padding:14px 16px; margin-bottom:10px; }
+  .example-box .label { font-size:11px; font-weight:700; color:var(--green); text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+  .piege-box { background:rgba(248,113,113,.06); border:1px solid rgba(248,113,113,.2); border-radius:var(--r2); padding:14px 16px; margin-bottom:10px; }
+  .piege-box .label { font-size:11px; font-weight:700; color:var(--red); text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+  .q-box { background:rgba(251,191,36,.06); border:1px solid rgba(251,191,36,.2); border-radius:var(--r2); padding:14px 16px; margin-bottom:10px; }
+  .q-box .label { font-size:11px; font-weight:700; color:var(--yellow); text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+  .resume-box { background:linear-gradient(135deg,rgba(124,109,240,.1),rgba(168,85,247,.08)); border:1px solid rgba(124,109,240,.3); border-radius:var(--r); padding:18px; }
+  .resume-box ul { list-style:none; }
+  .resume-box ul li { font-size:13.5px; color:var(--text); padding:4px 0; padding-left:20px; position:relative; }
+  .resume-box ul li::before { content:'→'; position:absolute; left:0; color:var(--accent); }
+  ul.std { list-style:none; }
+  ul.std li { font-size:13.5px; color:var(--text2); padding:5px 0 5px 20px; position:relative; border-bottom:1px solid var(--border); }
+  ul.std li:last-child { border:none; }
+  ul.std li::before { content:'•'; position:absolute; left:4px; color:var(--accent2); }
+  .step { display:flex; gap:14px; margin-bottom:12px; align-items:flex-start; }
+  .step-num { width:26px; height:26px; background:var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; }
+  .step-content { font-size:13.5px; color:var(--text2); flex:1; padding-top:3px; }
+
+  /* QUIZ */
+  .quiz-container { max-width:700px; }
+  .quiz-progress { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; font-size:13px; color:var(--text2); }
+  .quiz-bar { height:4px; background:var(--bg3); border-radius:2px; margin-bottom:24px; overflow:hidden; }
+  .quiz-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:2px; transition:width .3s; }
+  .quiz-question { background:var(--bg2); border:1px solid var(--border); border-radius:var(--r); padding:24px; margin-bottom:16px; font-size:15px; font-weight:600; line-height:1.5; }
+  .quiz-options { display:flex; flex-direction:column; gap:10px; }
+  .quiz-opt {
+    background:var(--bg2); border:1px solid var(--border); border-radius:var(--r2);
+    padding:14px 18px; cursor:pointer; transition:all .15s; font-size:14px;
+    text-align:left; color:var(--text); display:flex; align-items:center; gap:12px;
+  }
+  .quiz-opt:hover { border-color:var(--accent); background:rgba(124,109,240,.08); }
+  .quiz-opt.correct { border-color:var(--green); background:rgba(52,211,153,.1); color:var(--green); }
+  .quiz-opt.wrong { border-color:var(--red); background:rgba(248,113,113,.1); color:var(--red); }
+  .quiz-opt .circle { width:22px; height:22px; border-radius:50%; border:2px solid var(--border); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:11px; }
+  .quiz-expl { background:var(--bg3); border-radius:var(--r2); padding:14px; margin-top:14px; font-size:13.5px; color:var(--text2); display:none; border-left:3px solid var(--accent3); }
+  .quiz-nav { display:flex; gap:10px; margin-top:20px; }
+  .btn { padding:10px 22px; border-radius:var(--r2); border:none; cursor:pointer; font-size:14px; font-weight:600; transition:all .2s; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-primary:hover { background:#6b5de0; transform:translateY(-1px); }
+  .btn-secondary { background:var(--bg3); color:var(--text2); border:1px solid var(--border); }
+  .btn-secondary:hover { color:var(--text); border-color:var(--accent); }
+  .quiz-score { background:linear-gradient(135deg,rgba(124,109,240,.15),rgba(168,85,247,.1)); border:1px solid rgba(124,109,240,.3); border-radius:var(--r); padding:32px; text-align:center; }
+  .quiz-score .score-num { font-size:52px; font-weight:800; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .quiz-score p { color:var(--text2); font-size:15px; margin-top:8px; }
+
+  /* FLASHCARDS */
+  .cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .flashcard { perspective:1000px; height:160px; cursor:pointer; }
+  .flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+  .flashcard:hover .flashcard-inner { transform:rotateY(180deg); }
+  .flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+  .card-front, .card-back { position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:var(--r); padding:18px; display:flex; flex-direction:column; justify-content:center; }
+  .card-front { background:var(--bg2); border:1px solid var(--border); }
+  .card-back { background:linear-gradient(135deg,var(--bg3),rgba(124,109,240,.15)); border:1px solid rgba(124,109,240,.3); transform:rotateY(180deg); }
+  .card-front .notion { font-size:16px; font-weight:700; }
+  .card-front .hint { font-size:11px; color:var(--text2); margin-top:6px; }
+  .card-back .def { font-size:13px; color:var(--text2); line-height:1.6; }
+  .card-num { font-size:11px; color:var(--accent); font-weight:700; margin-bottom:6px; }
+
+  /* FICHES EXPRESS */
+  .express-tabs { display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap; }
+  .tab-btn { padding:8px 18px; border-radius:20px; border:1px solid var(--border); background:none; color:var(--text2); cursor:pointer; font-size:13px; font-weight:600; transition:.2s; }
+  .tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .express-content { display:none; }
+  .express-content.active { display:block; animation:fadeIn .2s ease; }
+  .express-block { background:var(--bg2); border:1px solid var(--border); border-radius:var(--r); padding:20px; margin-bottom:14px; }
+  .express-block h3 { font-size:14px; font-weight:700; color:var(--accent); margin-bottom:12px; }
+  .express-block ul { list-style:none; }
+  .express-block ul li { font-size:13px; color:var(--text2); padding:4px 0 4px 18px; position:relative; }
+  .express-block ul li::before { content:'▸'; position:absolute; left:0; color:var(--accent2); font-size:11px; top:5px; }
+
+  /* BAC SUBJECTS */
+  .bac-subject { background:var(--bg2); border:1px solid var(--border); border-radius:var(--r); margin-bottom:16px; overflow:hidden; }
+  .bac-subject-header { padding:18px 20px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition:.15s; }
+  .bac-subject-header:hover { background:var(--bg3); }
+  .bac-subject-header .q { font-size:14.5px; font-weight:600; flex:1; }
+  .bac-subject-header .chevron { transition:.3s; color:var(--text2); }
+  .bac-subject-header.open .chevron { transform:rotate(90deg); }
+  .bac-subject-body { display:none; padding:20px; border-top:1px solid var(--border); }
+  .bac-subject-body.open { display:block; animation:fadeIn .2s ease; }
+  .plan-section { margin-bottom:16px; }
+  .plan-section h4 { font-size:12px; font-weight:700; text-transform:uppercase; color:var(--accent3); letter-spacing:.5px; margin-bottom:8px; }
+  .plan-item { background:var(--bg3); border-radius:var(--r2); padding:10px 14px; margin-bottom:6px; font-size:13px; color:var(--text2); }
+
+  /* CHAPTER SELECTOR */
+  .chapter-selector { margin-bottom:20px; }
+  .chapter-selector select { background:var(--bg2); border:1px solid var(--border); color:var(--text); padding:10px 16px; border-radius:var(--r2); font-size:14px; width:100%; max-width:400px; appearance:none; cursor:pointer; }
+  .chapter-selector select:focus { outline:none; border-color:var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width:768px) {
+    .sidebar { transform:translateX(-100%); }
+    .sidebar.open { transform:translateX(0); }
+    main { margin-left:0; }
+    .hamburger { display:flex; }
+    .hero h1 { font-size:28px; }
+    .page { padding:20px 16px; }
+  }
+
+  /* CHAPTER TABS */
+  .ctabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:20px; }
+  .ctab { padding:6px 14px; border-radius:var(--r2); border:1px solid var(--border); background:none; color:var(--text2); cursor:pointer; font-size:12px; transition:.15s; }
+  .ctab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .ctab-content { display:none; }
+  .ctab-content.active { display:block; animation:fadeIn .2s ease; }
+
+  /* DIVIDER */
+  .divider { border:none; border-top:1px solid var(--border); margin:20px 0; }
+
+  /* SEARCH */
+  .search-box { position:relative; margin-bottom:24px; }
+  .search-box input { width:100%; background:var(--bg2); border:1px solid var(--border); color:var(--text); padding:12px 16px 12px 44px; border-radius:var(--r); font-size:14px; }
+  .search-box input:focus { outline:none; border-color:var(--accent); }
+  .search-box .icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text2); }
+
+  /* STATS */
+  .stats-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:28px; }
+  .stat-card { background:var(--bg2); border:1px solid var(--border); border-radius:var(--r); padding:16px; text-align:center; }
+  .stat-card .num { font-size:28px; font-weight:800; color:var(--accent); }
+  .stat-card .label { font-size:12px; color:var(--text2); margin-top:2px; }
+
+  /* OVERLAY */
+  .overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:89; }
+  .overlay.open { display:block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ <span>MALAK</span> · Éco STMG</div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <span style="font-size:12px;color:var(--text2);">Terminale STMG 2026</span>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="overlay" id="overlay"></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-section">Navigation</div>
+  <a onclick="showPage('home')" class="active"><span class="icon">⌂</span> Accueil</a>
+  <a onclick="showPage('programme')"><span class="icon">📚</span> Fiches de révision</a>
+  <a onclick="showPage('quiz')"><span class="icon">🧠</span> Quiz interactif</a>
+  <a onclick="showPage('flashcards')"><span class="icon">🃏</span> 100 notions clés</a>
+  
+  <div class="sidebar-section" style="margin-top:8px;">Révision rapide</div>
+  <a onclick="showPage('express')"><span class="icon">⚡</span> Fiches express</a>
+  <a onclick="showPage('bac')"><span class="icon">🎓</span> Sujets type bac</a>
+  
+  <div class="sidebar-section" style="margin-top:8px;">Chapitres</div>
+  <a onclick="showPage('ch1')"><span class="icon">1</span> Croissance & développement</a>
+  <a onclick="showPage('ch2')"><span class="icon">2</span> Mondialisation</a>
+  <a onclick="showPage('ch3')"><span class="icon">3</span> Marché & régulation</a>
+  <a onclick="showPage('ch4')"><span class="icon">4</span> Financement de l'économie</a>
+  <a onclick="showPage('ch5')"><span class="icon">5</span> Politique économique</a>
+  <a onclick="showPage('ch6')"><span class="icon">6</span> Entreprise & production</a>
+  <a onclick="showPage('ch7')"><span class="icon">7</span> Travail & emploi</a>
+  <a onclick="showPage('ch8')"><span class="icon">8</span> Inégalités & justice sociale</a>
+</nav>
+
+<main id="main">
+
+<!-- ===== HOME ===== -->
+<div id="page-home" class="page active" style="max-width:800px;margin:0 auto;">
+  <div class="hero">
+    <div class="hero-tag">✦ Bac STMG 2026</div>
+    <h1>Révisions<br><span class="name">MALAK</span></h1>
+    <p>Économie · Terminale STMG · Programme complet</p>
+    <p style="font-size:13px;color:var(--text2);margin-top:8px;">Tout le programme · Fiches claires · Quiz · Mémorisation</p>
+    
+    <div class="stats-row" style="margin-top:36px;">
+      <div class="stat-card"><div class="num">8</div><div class="label">Chapitres</div></div>
+      <div class="stat-card"><div class="num">80+</div><div class="label">Questions quiz</div></div>
+      <div class="stat-card"><div class="num">100</div><div class="label">Notions clés</div></div>
+      <div class="stat-card"><div class="num">20</div><div class="label">Sujets bac</div></div>
+    </div>
+
+    <div class="hero-cards">
+      <div class="hero-card" onclick="showPage('programme')">
+        <div class="emoji">📖</div>
+        <div class="title">Fiches complètes</div>
+        <div class="sub">8 chapitres</div>
+      </div>
+      <div class="hero-card" onclick="showPage('quiz')">
+        <div class="emoji">🧠</div>
+        <div class="title">Quiz</div>
+        <div class="sub">Entraîne-toi</div>
+      </div>
+      <div class="hero-card" onclick="showPage('express')">
+        <div class="emoji">⚡</div>
+        <div class="title">Révision express</div>
+        <div class="sub">30 min / 1h / veille</div>
+      </div>
+      <div class="hero-card" onclick="showPage('flashcards')">
+        <div class="emoji">🃏</div>
+        <div class="title">100 notions</div>
+        <div class="sub">Flashcards</div>
+      </div>
+      <div class="hero-card" onclick="showPage('bac')">
+        <div class="emoji">🎓</div>
+        <div class="title">Sujets bac</div>
+        <div class="sub">Plans & corrections</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROGRAMME ===== -->
+<div id="page-programme" class="page">
+  <div class="page-header">
+    <h2>📚 Fiches de révision</h2>
+    <p>Programme complet d'économie Terminale STMG</p>
+  </div>
+  <div class="chapters-grid">
+    <div class="chapter-card" onclick="showPage('ch1')">
+      <div class="num">Chapitre 1</div>
+      <div class="ctitle">Croissance économique et développement</div>
+      <div class="cdesc">PIB, IDH, croissance soutenable, facteurs de production</div>
+    </div>
+    <div class="chapter-card" onclick="showPage('ch2')">
+      <div class="num">Chapitre 2</div>
+      <div class="ctitle">La mondialisation</div>
+      <div class="cdesc">Échanges internationaux, FMN, avantages comparatifs</div>
+    </div>
+    <div class="chapter-card" onclick="showPage('ch3')">
+      <div class="num">Chapitre 3</div>
+      <div class="ctitle">Marché et régulation</div>
+      <div class="cdesc">Offre, demande, concurrence, défaillances, rôle de l'État</div>
+    </div>
+    <div class="chapter-card" onclick="showPage('ch4')">
+      <div class="num">Chapitre 4</div>
+      <div class="ctitle">Financement de l'économie</div>
+      <div class="cdesc">Monnaie, crédit, banques, marchés financiers</div>
+    </div>
+    <div class="chapter-card" onclick="showPage('ch5')">
+      <div class="num">Chapitre 5</div>
+      <div class="ctitle">Politique économique</div>
+      <div class="cdesc">Politique budgétaire, monétaire, objectifs, contraintes</div>
+    </div>
+    <div class="chapter-card" onclick="showPage('ch6')">
+      <div class="num">Chapitre 6</div>
+      <div class="ctitle">Entreprise et production</div>
+      <div class="cdesc">Facteurs de production, coûts, valeur ajoutée, innovation</div>
+    </div>
+    <div class="chapter-card" onclick="showPage('ch7')">
+      <div class="num">Chapitre 7</div>
+      <div class="ctitle">Travail et emploi</div>
+      <div class="cdesc">Chômage, marché du travail, flexibilité, protection</div>
+    </div>
+    <div class="chapter-card" onclick="showPage('ch8')">
+      <div class="num">Chapitre 8</div>
+      <div class="ctitle">Inégalités et justice sociale</div>
+      <div class="cdesc">Inégalités économiques, État-providence, redistribution</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH1 ===== -->
+<div id="page-ch1" class="page">
+  <div class="fiche">
+    <div class="fiche-header">
+      <button class="fiche-back" onclick="showPage('programme')">← Retour</button>
+      <div>
+        <span class="tag purple" style="margin-right:6px;">Chapitre 1</span>
+        <strong>Croissance économique et développement</strong>
+      </div>
+    </div>
+    <div class="fiche-body">
+      <div class="ctabs">
+        <button class="ctab active" onclick="switchTab(this,'ch1-essentiel')">L'essentiel</button>
+        <button class="ctab" onclick="switchTab(this,'ch1-mots')">Mots-clés</button>
+        <button class="ctab" onclick="switchTab(this,'ch1-exemples')">Exemples</button>
+        <button class="ctab" onclick="switchTab(this,'ch1-pieges')">Pièges & Questions</button>
+        <button class="ctab" onclick="switchTab(this,'ch1-resume')">Résumé</button>
+      </div>
+
+      <div id="ch1-essentiel" class="ctab-content active">
+        <div class="fiche-section">
+          <div class="fiche-section-title">📌 Définitions fondamentales</div>
+          <div class="def-box"><strong>PIB (Produit Intérieur Brut)</strong><span>Valeur de tous les biens et services finaux produits sur le territoire national en une année. Mesure la richesse créée. PIB = C + I + G + (X−M)</span></div>
+          <div class="def-box"><strong>Croissance économique</strong><span>Augmentation durable du PIB en volume (corrigé de l'inflation). Se mesure par le taux de croissance : (PIB n − PIB n-1) / PIB n-1 × 100.</span></div>
+          <div class="def-box"><strong>Développement économique</strong><span>Processus de transformation structurelle d'une économie qui améliore les conditions de vie (santé, éducation, niveau de vie). Plus large que la croissance.</span></div>
+          <div class="def-box"><strong>IDH (Indice de Développement Humain)</strong><span>Indicateur composite du PNUD combinant : espérance de vie, niveau d'éducation (durée de scolarisation) et revenu national brut par habitant. Varie de 0 à 1.</span></div>
+          <div class="def-box"><strong>Croissance soutenable (ou durable)</strong><span>Croissance qui répond aux besoins actuels sans compromettre la capacité des générations futures à répondre aux leurs (définition Brundtland, 1987).</span></div>
+          <div class="def-box"><strong>Facteurs de production</strong><span>Ressources utilisées pour produire : le travail (L) et le capital (K). La combinaison productive optimale vise à minimiser les coûts.</span></div>
+          <div class="def-box"><strong>Productivité</strong><span>Productivité du travail = Production / Nombre de travailleurs. Productivité globale des facteurs (PGF) mesure l'efficacité d'utilisation de tous les facteurs.</span></div>
+          <div class="def-box"><strong>Progrès technique</strong><span>Amélioration des procédés de production permettant de produire plus avec les mêmes facteurs. Source principale de croissance à long terme (Solow). Neutre, intensif en capital ou en travail.</span></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚙️ Mécanismes à connaître</div>
+          <div class="mecanism-box"><div class="label">Sources de la croissance</div>
+            <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Facteurs extensifs</strong> : augmentation des quantités de travail et de capital</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Facteurs intensifs</strong> : progrès technique, amélioration de la productivité (résidu de Solow)</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Cercle vertueux</strong> : investissement → productivité → revenus → consommation → production</div></div>
+          </div>
+          <div class="mecanism-box"><div class="label">Limites de la croissance</div>
+            <ul class="std"><li>Épuisement des ressources naturelles</li><li>Pollution et dégradation de l'environnement</li><li>Le PIB ne mesure pas le bien-être (inégalités, loisirs, travail domestique)</li><li>Paradoxe d'Easterlin : la croissance n'accroît pas le bonheur au-delà d'un seuil</li></ul>
+          </div>
+          <div class="mecanism-box"><div class="label">Indicateurs alternatifs au PIB</div>
+            <ul class="std"><li>IDH : développement humain (PNUD)</li><li>Empreinte écologique : pression sur la planète</li><li>Indice de Bonheur National Brut (Bhoutan)</li><li>Indicateurs de bien-être OCDE</li></ul>
+          </div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⭐ À retenir absolument pour le bac</div>
+          <div class="resume-box">
+            <ul>
+              <li>PIB ≠ bien-être ; IDH est plus complet (3 dimensions)</li>
+              <li>Croissance ≠ développement (relation nécessaire mais non suffisante)</li>
+              <li>Le progrès technique est le principal moteur de croissance à LT (Solow)</li>
+              <li>Croissance et environnement : tension fondamentale → développement durable</li>
+              <li>Savoir calculer un taux de croissance et lire un indice base 100</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="ch1-mots" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">🔑 Mots-clés</div>
+          <div class="keywords-grid">
+            <div class="kw">PIB</div><div class="kw">IDH</div><div class="kw">Croissance</div>
+            <div class="kw">Développement</div><div class="kw">Productivité</div><div class="kw">Progrès technique</div>
+            <div class="kw">Capital</div><div class="kw">Travail</div><div class="kw">Soutenabilité</div>
+            <div class="kw">Résidu de Solow</div><div class="kw">Externalité</div><div class="kw">PGF</div>
+            <div class="kw">Empreinte écologique</div><div class="kw">Investissement</div><div class="kw">Brundtland</div>
+            <div class="kw">PNUD</div><div class="kw">Indice base 100</div><div class="kw">Taux de croissance</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ch1-exemples" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">💡 Exemples à réutiliser</div>
+          <div class="example-box"><div class="label">Exemple concret</div><p>La Chine : taux de croissance élevé (~6%/an) mais IDH moyen à cause des inégalités et des problèmes environnementaux. Montre que croissance ≠ développement.</p></div>
+          <div class="example-box"><div class="label">Exemple concret</div><p>La France : PIB/habitant élevé mais empreinte écologique importante. La croissance française n'est pas soutenable au regard des ressources naturelles.</p></div>
+          <div class="example-box"><div class="label">Exemple concret</div><p>L'Islande a un IDH très élevé (>0,95) avec une énergie géothermique abondante → croissance soutenable possible.</p></div>
+          <div class="example-box"><div class="label">Exemple chiffré</div><p>Si le PIB passe de 2 000 à 2 100 milliards €, le taux de croissance est : (2100 − 2000) / 2000 × 100 = 5%.</p></div>
+          <div class="example-box"><div class="label">Exemple innovation</div><p>Révolution numérique : l'IA et la robotisation augmentent la productivité globale des facteurs (gains de Solow), moteur de croissance sans forcément plus de travailleurs.</p></div>
+        </div>
+      </div>
+
+      <div id="ch1-pieges" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚠️ Pièges fréquents</div>
+          <div class="piege-box"><div class="label">Piège classique</div><p><strong>Confondre croissance et développement.</strong> La croissance est une condition nécessaire mais pas suffisante au développement. Un pays peut avoir une forte croissance avec de grandes inégalités (ex : certains pays pétroliers).</p></div>
+          <div class="piege-box"><div class="label">Piège classique</div><p><strong>Confondre PIB et PIB/habitant.</strong> Le PIB total mesure la richesse nationale ; le PIB/habitant mesure le niveau de vie moyen.</p></div>
+          <div class="piege-box"><div class="label">Piège classique</div><p><strong>Oublier que l'IDH est un indice composite.</strong> Il combine 3 dimensions : longevité, savoir, niveau de vie. Ne pas dire que l'IDH ne mesure que le revenu.</p></div>
+          <div class="piege-box"><div class="label">Piège classique</div><p><strong>Confondre croissance en valeur et en volume.</strong> La croissance économique se mesure en volume (prix constants) pour neutraliser l'effet de l'inflation.</p></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">❓ Questions qui tombent souvent</div>
+          <div class="q-box"><div class="label">Question fréquente</div><p>En quoi la croissance économique est-elle insuffisante pour assurer le développement ?</p></div>
+          <div class="q-box"><div class="label">Question fréquente</div><p>Quelles sont les limites du PIB comme indicateur de richesse et de bien-être ?</p></div>
+          <div class="q-box"><div class="label">Question fréquente</div><p>Montrez que la croissance économique peut être source de déséquilibres environnementaux.</p></div>
+          <div class="q-box"><div class="label">Question fréquente</div><p>Quels sont les facteurs de la croissance économique à long terme ?</p></div>
+        </div>
+      </div>
+
+      <div id="ch1-resume" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚡ Résumé ultra-court</div>
+          <div class="resume-box">
+            <ul>
+              <li>PIB = richesse produite sur le territoire en 1 an</li>
+              <li>IDH = PIB/hab + espérance de vie + éducation → mesure mieux le développement</li>
+              <li>Croissance = ↑ PIB volume ; Développement = transformation durable des conditions de vie</li>
+              <li>Sources croissance : travail + capital + progrès technique (= résidu de Solow)</li>
+              <li>Limites : pollution, inégalités, PIB ne mesure pas le bonheur</li>
+              <li>Croissance durable : satisfaire besoins présents sans compromettre le futur</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH2 ===== -->
+<div id="page-ch2" class="page">
+  <div class="fiche">
+    <div class="fiche-header">
+      <button class="fiche-back" onclick="showPage('programme')">← Retour</button>
+      <div><span class="tag cyan" style="margin-right:6px;">Chapitre 2</span><strong>La mondialisation</strong></div>
+    </div>
+    <div class="fiche-body">
+      <div class="ctabs">
+        <button class="ctab active" onclick="switchTab(this,'ch2-essentiel')">L'essentiel</button>
+        <button class="ctab" onclick="switchTab(this,'ch2-mots')">Mots-clés</button>
+        <button class="ctab" onclick="switchTab(this,'ch2-exemples')">Exemples</button>
+        <button class="ctab" onclick="switchTab(this,'ch2-pieges')">Pièges & Questions</button>
+        <button class="ctab" onclick="switchTab(this,'ch2-resume')">Résumé</button>
+      </div>
+      <div id="ch2-essentiel" class="ctab-content active">
+        <div class="fiche-section">
+          <div class="fiche-section-title">📌 Définitions fondamentales</div>
+          <div class="def-box"><strong>Mondialisation</strong><span>Processus d'intégration croissante des économies nationales à travers les échanges de biens, services, capitaux et personnes à l'échelle mondiale.</span></div>
+          <div class="def-box"><strong>Avantage comparatif (Ricardo)</strong><span>Un pays a intérêt à se spécialiser dans la production pour laquelle il est relativement le plus efficace, même s'il est moins efficace en absolu. Fondement du libre-échange.</span></div>
+          <div class="def-box"><strong>Firme Multinationale (FMN)</strong><span>Entreprise qui implante des unités de production ou distribution dans plusieurs pays. Moteurs de la mondialisation via les IDE.</span></div>
+          <div class="def-box"><strong>IDE (Investissements Directs à l'Étranger)</strong><span>Investissements réalisés dans un pays étranger avec prise de contrôle (au moins 10% du capital). Diffèrent des investissements de portefeuille.</span></div>
+          <div class="def-box"><strong>Libre-échange</strong><span>Politique commerciale d'ouverture des frontières : suppression des droits de douane, des quotas et des barrières non tarifaires. Favorisé par l'OMC.</span></div>
+          <div class="def-box"><strong>Protectionnisme</strong><span>Politique de protection de l'économie nationale par des droits de douane, contingents, normes techniques, subventions. Objectif : protéger emplois et industries nationales.</span></div>
+          <div class="def-box"><strong>Chaîne de valeur mondiale</strong><span>Fragmentation internationale de la production : chaque étape est réalisée là où c'est le moins coûteux. Exemple : iPhone conçu aux USA, assemblé en Chine.</span></div>
+          <div class="def-box"><strong>Désindustrialisation</strong><span>Recul de la part de l'industrie dans l'emploi et le PIB d'un pays développé, résultat des délocalisations et de la concurrence internationale.</span></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚙️ Mécanismes</div>
+          <div class="mecanism-box"><div class="label">Avantages du libre-échange</div>
+            <ul class="std"><li>Gains à l'échange via spécialisation (Ricardo)</li><li>Élargissement des débouchés pour les entreprises</li><li>Baisse des prix pour les consommateurs</li><li>Transferts de technologie via les IDE</li></ul>
+          </div>
+          <div class="mecanism-box"><div class="label">Inconvénients / tensions</div>
+            <ul class="std"><li>Dumping social et fiscal (concurrence déloyale)</li><li>Délocalisations → chômage dans les pays développés</li><li>Creusement des inégalités entre et au sein des pays</li><li>Crises financières contagieuses (interconnexion)</li></ul>
+          </div>
+          <div class="mecanism-box"><div class="label">Acteurs de la mondialisation</div>
+            <ul class="std"><li>OMC : régule les échanges commerciaux mondiaux</li><li>FMI : stabilité financière internationale</li><li>Banque Mondiale : aide au développement</li><li>FMN : acteurs privés majeurs des IDE</li></ul>
+          </div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⭐ À retenir absolument</div>
+          <div class="resume-box"><ul>
+            <li>Ricardo : principe des avantages comparatifs = fondement théorique du libre-échange</li>
+            <li>Mondialisation ≠ uniformisation → mosaïque d'économies intégrées</li>
+            <li>IDE ≠ investissements de portefeuille (contrôle vs spéculation)</li>
+            <li>OMC gère les négociations commerciales multilatérales</li>
+            <li>Tensions : libre-échange vs protectionnisme, efficacité vs équité</li>
+          </ul></div>
+        </div>
+      </div>
+      <div id="ch2-mots" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">🔑 Mots-clés</div>
+          <div class="keywords-grid">
+            <div class="kw">Mondialisation</div><div class="kw">Ricardo</div><div class="kw">Avantage comparatif</div>
+            <div class="kw">FMN</div><div class="kw">IDE</div><div class="kw">Libre-échange</div>
+            <div class="kw">Protectionnisme</div><div class="kw">OMC</div><div class="kw">Délocalisation</div>
+            <div class="kw">Dumping</div><div class="kw">Chaîne de valeur</div><div class="kw">Désindustrialisation</div>
+            <div class="kw">Balance commerciale</div><div class="kw">Spécialisation</div><div class="kw">Termes de l'échange</div>
+          </div>
+        </div>
+      </div>
+      <div id="ch2-exemples" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">💡 Exemples à réutiliser</div>
+          <div class="example-box"><div class="label">Exemple classique</div><p><strong>Apple / iPhone</strong> : conçu en Californie, composants du monde entier, assemblé en Chine par Foxconn → illustration parfaite de la chaîne de valeur mondiale.</p></div>
+          <div class="example-box"><div class="label">Exemple comparatif</div><p>Ricardo et le vin/drap (Portugal/Angleterre) : même si le Portugal est plus efficace pour tout, les deux pays gagnent à se spécialiser.</p></div>
+          <div class="example-box"><div class="label">Exemple protectionnisme</div><p>La politique commerciale de Trump (droits de douane sur l'acier chinois) : protège certaines industries mais augmente les prix et génère des représailles.</p></div>
+          <div class="example-box"><div class="label">Exemple dumping</div><p>Dumping social : un pays comme le Bangladesh attire des usines textiles grâce à des salaires très bas → concurrence déloyale pour les travailleurs européens.</p></div>
+        </div>
+      </div>
+      <div id="ch2-pieges" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚠️ Pièges fréquents</div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Confondre avantage absolu et comparatif.</strong> L'avantage absolu (Smith) = produire plus efficacement. L'avantage comparatif (Ricardo) = se spécialiser dans ce où on est relativement meilleur. C'est le comparatif qui fonde le libre-échange.</p></div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>IDE ≠ investissements de portefeuille.</strong> Les IDE impliquent une prise de contrôle (≥10% du capital), pas les achats d'actions en bourse.</p></div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Penser que le libre-échange profite à tous.</strong> Il crée des gagnants (consommateurs, industries exportatrices) et des perdants (industries concurrencées, travailleurs peu qualifiés).</p></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">❓ Questions fréquentes</div>
+          <div class="q-box"><div class="label">Question</div><p>Montrez que la mondialisation peut être source de tensions et d'inégalités.</p></div>
+          <div class="q-box"><div class="label">Question</div><p>Quels sont les avantages et les limites du libre-échange international ?</p></div>
+          <div class="q-box"><div class="label">Question</div><p>Quel est le rôle des FMN dans la mondialisation de l'économie ?</p></div>
+        </div>
+      </div>
+      <div id="ch2-resume" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚡ Résumé ultra-court</div>
+          <div class="resume-box"><ul>
+            <li>Mondialisation = intégration des économies par échanges, IDE, FMN</li>
+            <li>Ricardo : avantage comparatif → spécialisation → gains mutuels</li>
+            <li>FMN fragmentent la production mondialement (chaînes de valeur)</li>
+            <li>OMC encadre le libre-échange ; tensions avec protectionnisme</li>
+            <li>Effets contradictoires : croissance mais inégalités, délocalisations, crises</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH3 ===== -->
+<div id="page-ch3" class="page">
+  <div class="fiche">
+    <div class="fiche-header">
+      <button class="fiche-back" onclick="showPage('programme')">← Retour</button>
+      <div><span class="tag green" style="margin-right:6px;">Chapitre 3</span><strong>Marché et régulation</strong></div>
+    </div>
+    <div class="fiche-body">
+      <div class="ctabs">
+        <button class="ctab active" onclick="switchTab(this,'ch3-essentiel')">L'essentiel</button>
+        <button class="ctab" onclick="switchTab(this,'ch3-mots')">Mots-clés</button>
+        <button class="ctab" onclick="switchTab(this,'ch3-exemples')">Exemples</button>
+        <button class="ctab" onclick="switchTab(this,'ch3-pieges')">Pièges & Questions</button>
+        <button class="ctab" onclick="switchTab(this,'ch3-resume')">Résumé</button>
+      </div>
+      <div id="ch3-essentiel" class="ctab-content active">
+        <div class="fiche-section">
+          <div class="fiche-section-title">📌 Définitions fondamentales</div>
+          <div class="def-box"><strong>Marché</strong><span>Lieu de rencontre (réel ou virtuel) entre offreurs et demandeurs d'un bien ou service. Le prix d'équilibre est fixé là où l'offre = la demande.</span></div>
+          <div class="def-box"><strong>Concurrence pure et parfaite (CPP)</strong><span>Modèle théorique avec 5 conditions : atomicité (nombreux acteurs), homogénéité du produit, libre entrée/sortie, transparence de l'information, mobilité des facteurs.</span></div>
+          <div class="def-box"><strong>Monopole</strong><span>Un seul offreur face à de nombreux demandeurs. Le monopoleur fixe le prix au-dessus du coût marginal → inefficacité allocative. Ex : SNCF par le passé.</span></div>
+          <div class="def-box"><strong>Oligopole</strong><span>Marché dominé par quelques offreurs. Risque de comportements anticoncurrentiels (ententes, cartels). Ex : téléphonie mobile (4 opérateurs en France).</span></div>
+          <div class="def-box"><strong>Externalité</strong><span>Effet positif ou négatif d'une activité économique sur des tiers, sans compensation par le marché. Externalité négative : pollution. Positive : vaccination.</span></div>
+          <div class="def-box"><strong>Bien public</strong><span>Bien non rival (consommation par l'un ne réduit pas celle des autres) et non excluable (on ne peut pas empêcher quelqu'un d'y accéder). Ex : défense nationale, phares.</span></div>
+          <div class="def-box"><strong>Asymétrie d'information</strong><span>Situation où un acteur dispose d'informations que l'autre n'a pas. Cause de défaillances de marché. Ex : marché des voitures d'occasion (Akerlof), assurance santé.</span></div>
+          <div class="def-box"><strong>Régulation</strong><span>Ensemble des règles et institutions qui encadrent le fonctionnement des marchés pour corriger leurs défaillances. Exercée par l'État et des autorités indépendantes (AMF, ARCEP, Autorité de la concurrence).</span></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚙️ Mécanismes</div>
+          <div class="mecanism-box"><div class="label">Défaillances du marché (justifient l'intervention de l'État)</div>
+            <ul class="std">
+              <li><strong>Externalités</strong> : le marché ne tient pas compte des effets sur les tiers → taxes Pigouviennes, réglementation</li>
+              <li><strong>Biens publics</strong> : non-fournis par le marché car pas rentables → l'État les produit</li>
+              <li><strong>Asymétries d'information</strong> : sélection adverse, aléa moral → réglementation, labels, garanties</li>
+              <li><strong>Monopoles naturels</strong> : coûts fixes élevés → régulation sectorielle</li>
+            </ul>
+          </div>
+          <div class="mecanism-box"><div class="label">Instruments de régulation</div>
+            <ul class="std">
+              <li>Réglementation (normes, interdictions)</li>
+              <li>Fiscalité (taxes, subventions)</li>
+              <li>Contrôle des concentrations (fusions-acquisitions)</li>
+              <li>Autorités de régulation indépendantes</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⭐ À retenir absolument</div>
+          <div class="resume-box"><ul>
+            <li>5 conditions de la CPP (atomicité, homogénéité, libre entrée, transparence, mobilité)</li>
+            <li>3 types de défaillances : externalités, biens publics, asymétrie d'info</li>
+            <li>L'État corrige les défaillances du marché sans se substituer entièrement à lui</li>
+            <li>Autorité de la concurrence surveille les ententes et abus de position dominante</li>
+          </ul></div>
+        </div>
+      </div>
+      <div id="ch3-mots" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">🔑 Mots-clés</div>
+          <div class="keywords-grid">
+            <div class="kw">Marché</div><div class="kw">Concurrence</div><div class="kw">Monopole</div>
+            <div class="kw">Oligopole</div><div class="kw">Externalité</div><div class="kw">Bien public</div>
+            <div class="kw">Asymétrie info</div><div class="kw">Régulation</div><div class="kw">Taxe Pigouvienne</div>
+            <div class="kw">Sélection adverse</div><div class="kw">Aléa moral</div><div class="kw">AMF</div>
+            <div class="kw">Entente</div><div class="kw">Prix d'équilibre</div><div class="kw">CPP</div>
+          </div>
+        </div>
+      </div>
+      <div id="ch3-exemples" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">💡 Exemples à réutiliser</div>
+          <div class="example-box"><div class="label">Externalité négative</div><p>La pollution automobile : les constructeurs ne paient pas le coût de santé publique. L'État corrige avec une taxe sur le carbone (TIPP, malus écologique).</p></div>
+          <div class="example-box"><div class="label">Externalité positive</div><p>La vaccination : bénéfice individuel + collectif (immunité grégaire). L'État subventionne pour inciter → campagnes gratuites.</p></div>
+          <div class="example-box"><div class="label">Bien public</div><p>L'éclairage public : non rival (une personne en profite sans priver les autres) et non excluable (on ne peut pas faire payer). → L'État le finance par l'impôt.</p></div>
+          <div class="example-box"><div class="label">Asymétrie d'info</div><p>Le marché des voitures d'occasion (Akerlof) : le vendeur connaît l'état réel du véhicule, pas l'acheteur → prix bas → seules les "mauvaises" voitures restent = sélection adverse.</p></div>
+          <div class="example-box"><div class="label">Régulation</div><p>L'Autorité de la concurrence a condamné les opérateurs téléphoniques français pour entente sur les prix des SMS en 2005 (464 millions d'euros d'amende).</p></div>
+        </div>
+      </div>
+      <div id="ch3-pieges" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚠️ Pièges fréquents</div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Confondre régulation et réglementation.</strong> La réglementation = normes légales. La régulation = ensemble plus large incluant incitations économiques, autorités indépendantes, etc.</p></div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Croire que le marché est toujours efficace.</strong> Le marché peut échouer (défaillances) ; l'intervention de l'État est alors nécessaire mais ne doit pas non plus créer de nouvelles inefficacités.</p></div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Confondre externalité positive et bien public.</strong> Une externalité positive ne signifie pas forcément que le bien est public (ex : jardin fleuri = externalité positive mais bien privé).</p></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">❓ Questions fréquentes</div>
+          <div class="q-box"><div class="label">Question</div><p>Pourquoi le marché peut-il être défaillant et quels instruments l'État peut-il utiliser pour y remédier ?</p></div>
+          <div class="q-box"><div class="label">Question</div><p>En quoi l'asymétrie d'information constitue-t-elle une défaillance du marché ?</p></div>
+          <div class="q-box"><div class="label">Question</div><p>Montrez que la concurrence pure et parfaite est un idéal théorique rarement atteint.</p></div>
+        </div>
+      </div>
+      <div id="ch3-resume" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚡ Résumé ultra-court</div>
+          <div class="resume-box"><ul>
+            <li>Marché CPP : 5 conditions théoriques → prix d'équilibre efficient</li>
+            <li>Défaillances : externalités, biens publics, asymétrie d'info → État intervient</li>
+            <li>Monopole / oligopole : pouvoir de marché → régulation nécessaire</li>
+            <li>Régulation = corriger les défaillances, pas remplacer le marché</li>
+            <li>Autorités indépendantes : AMF (bourse), ARCEP (télécom), Autorité concurrence</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH4 ===== -->
+<div id="page-ch4" class="page">
+  <div class="fiche">
+    <div class="fiche-header">
+      <button class="fiche-back" onclick="showPage('programme')">← Retour</button>
+      <div><span class="tag yellow" style="margin-right:6px;">Chapitre 4</span><strong>Financement de l'économie</strong></div>
+    </div>
+    <div class="fiche-body">
+      <div class="ctabs">
+        <button class="ctab active" onclick="switchTab(this,'ch4-essentiel')">L'essentiel</button>
+        <button class="ctab" onclick="switchTab(this,'ch4-mots')">Mots-clés</button>
+        <button class="ctab" onclick="switchTab(this,'ch4-exemples')">Exemples</button>
+        <button class="ctab" onclick="switchTab(this,'ch4-pieges')">Pièges & Questions</button>
+        <button class="ctab" onclick="switchTab(this,'ch4-resume')">Résumé</button>
+      </div>
+      <div id="ch4-essentiel" class="ctab-content active">
+        <div class="fiche-section">
+          <div class="fiche-section-title">📌 Définitions fondamentales</div>
+          <div class="def-box"><strong>Monnaie</strong><span>Actif généralement accepté comme moyen de paiement, unité de compte et réserve de valeur. 3 fonctions essentielles : intermédiaire des échanges, mesure de la valeur, réserve de valeur.</span></div>
+          <div class="def-box"><strong>Masse monétaire</strong><span>Ensemble des moyens de paiement disponibles dans une économie. M1 (monnaie fiduciaire + dépôts à vue) + M2 + M3. La BCE contrôle M3 dans la zone euro.</span></div>
+          <div class="def-box"><strong>Création monétaire</strong><span>Processus par lequel les banques commerciales créent de la monnaie en accordant des crédits. "Les prêts font les dépôts" : chaque crédit crée un dépôt correspondant.</span></div>
+          <div class="def-box"><strong>Taux d'intérêt</strong><span>Prix de l'argent prêté. Fixé par la BCE pour les taux directeurs. Influence l'investissement et la consommation à crédit.</span></div>
+          <div class="def-box"><strong>Banque centrale (BCE)</strong><span>Institution chargée de la politique monétaire dans la zone euro. Objectif principal : stabilité des prix (inflation ≈ 2%). Prêteur en dernier ressort.</span></div>
+          <div class="def-box"><strong>Financement direct</strong><span>Les agents à besoin de financement émettent des titres (actions, obligations) achetés directement par les agents à capacité de financement. Désintermédiation financière.</span></div>
+          <div class="def-box"><strong>Financement indirect</strong><span>Les banques servent d'intermédiaires : elles collectent l'épargne et accordent des crédits. Intermédiation financière. Dominant en France historiquement.</span></div>
+          <div class="def-box"><strong>Inflation</strong><span>Hausse généralisée et durable du niveau des prix. Mesurée par l'IPC. Effets : érosion du pouvoir d'achat des revenus fixes, redistribution entre débiteurs (gagnants) et créanciers (perdants).</span></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚙️ Mécanismes</div>
+          <div class="mecanism-box"><div class="label">Circuit du financement de l'économie</div>
+            <div class="step"><div class="step-num">1</div><div class="step-content">Agents à capacité de financement (ménages épargnants) → banques</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-content">Banques → crédits → agents à besoin de financement (entreprises, État)</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-content">OU accès direct aux marchés financiers (actions, obligations)</div></div>
+          </div>
+          <div class="mecanism-box"><div class="label">Politique monétaire de la BCE</div>
+            <ul class="std">
+              <li>↑ taux directeurs → crédit plus cher → moins d'investissement → ↓ inflation</li>
+              <li>↓ taux directeurs → crédit moins cher → plus d'investissement → ↑ activité</li>
+              <li>QE (assouplissement quantitatif) : BCE rachète des titres pour injecter des liquidités</li>
+            </ul>
+          </div>
+          <div class="mecanism-box"><div class="label">Risques du système financier</div>
+            <ul class="std">
+              <li>Risque systémique : faillite d'une banque peut entraîner d'autres</li>
+              <li>Bulles spéculatives : actifs surévalués → crise quand la bulle éclate</li>
+              <li>Crise de liquidité vs crise de solvabilité</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⭐ À retenir absolument</div>
+          <div class="resume-box"><ul>
+            <li>3 fonctions de la monnaie : moyen de paiement, unité de compte, réserve de valeur</li>
+            <li>Création monétaire ex nihilo par les banques commerciales (crédits)</li>
+            <li>BCE objectif = stabilité des prix (≈2% d'inflation dans la zone euro)</li>
+            <li>Financement direct (marchés) vs indirect (banques)</li>
+            <li>Taux directeurs : outil principal de la politique monétaire</li>
+          </ul></div>
+        </div>
+      </div>
+      <div id="ch4-mots" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">🔑 Mots-clés</div>
+          <div class="keywords-grid">
+            <div class="kw">Monnaie</div><div class="kw">BCE</div><div class="kw">Masse monétaire</div>
+            <div class="kw">Création monétaire</div><div class="kw">Taux directeur</div><div class="kw">Inflation</div>
+            <div class="kw">Crédit</div><div class="kw">M1/M2/M3</div><div class="kw">Financement direct</div>
+            <div class="kw">Intermédiation</div><div class="kw">Action</div><div class="kw">Obligation</div>
+            <div class="kw">QE</div><div class="kw">IPC</div><div class="kw">Risque systémique</div>
+          </div>
+        </div>
+      </div>
+      <div id="ch4-exemples" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">💡 Exemples à réutiliser</div>
+          <div class="example-box"><div class="label">Création monétaire</div><p>Une banque accorde un crédit de 10 000€ à une entreprise pour acheter une machine. Ce crédit crée un dépôt de 10 000€ sur son compte → augmentation de M1 sans épargne préalable.</p></div>
+          <div class="example-box"><div class="label">Politique monétaire</div><p>Face à la crise COVID (2020), la BCE a baissé ses taux et lancé un QE de 1850 milliards € pour soutenir l'économie de la zone euro.</p></div>
+          <div class="example-box"><div class="label">Inflation récente</div><p>En 2022, l'inflation en zone euro a atteint ~10% (choc énergétique post-Ukraine). La BCE a relevé ses taux à 4% pour lutter contre cette inflation.</p></div>
+          <div class="example-box"><div class="label">Crise financière</div><p>2008 : bulle immobilière américaine → faillite Lehman Brothers → crise de confiance mondiale → récession. Illustration du risque systémique.</p></div>
+        </div>
+      </div>
+      <div id="ch4-pieges" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚠️ Pièges fréquents</div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Croire que les banques prêtent l'épargne collectée.</strong> Les banques créent de la monnaie ex nihilo en accordant des crédits. "Les prêts font les dépôts", pas l'inverse.</p></div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Confondre action et obligation.</strong> L'action = titre de propriété (dividende variable). L'obligation = titre de dette (intérêt fixe). L'actionnaire est propriétaire ; l'obligataire est créancier.</p></div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Penser que la BCE peut faire n'importe quoi.</strong> L'objectif principal de la BCE est la stabilité des prix (≠ Fed américaine qui a aussi l'emploi comme objectif).</p></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">❓ Questions fréquentes</div>
+          <div class="q-box"><div class="label">Question</div><p>Comment les banques créent-elles de la monnaie et quelles en sont les limites ?</p></div>
+          <div class="q-box"><div class="label">Question</div><p>Quel est le rôle de la Banque centrale européenne dans la régulation de l'économie ?</p></div>
+          <div class="q-box"><div class="label">Question</div><p>Distinguez financement direct et financement indirect de l'économie.</p></div>
+        </div>
+      </div>
+      <div id="ch4-resume" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚡ Résumé ultra-court</div>
+          <div class="resume-box"><ul>
+            <li>Monnaie = 3 fonctions (paiement, mesure, réserve)</li>
+            <li>Banques créent la monnaie via les crédits (ex nihilo)</li>
+            <li>BCE : stabilité des prix via taux directeurs et QE</li>
+            <li>Direct (marchés : actions/obligations) vs indirect (banques : crédits)</li>
+            <li>Inflation : ↑ prix général → BCE ↑ taux → frein à l'économie</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH5 ===== -->
+<div id="page-ch5" class="page">
+  <div class="fiche">
+    <div class="fiche-header">
+      <button class="fiche-back" onclick="showPage('programme')">← Retour</button>
+      <div><span class="tag orange" style="margin-right:6px;">Chapitre 5</span><strong>Politique économique</strong></div>
+    </div>
+    <div class="fiche-body">
+      <div class="ctabs">
+        <button class="ctab active" onclick="switchTab(this,'ch5-essentiel')">L'essentiel</button>
+        <button class="ctab" onclick="switchTab(this,'ch5-mots')">Mots-clés</button>
+        <button class="ctab" onclick="switchTab(this,'ch5-exemples')">Exemples</button>
+        <button class="ctab" onclick="switchTab(this,'ch5-pieges')">Pièges & Questions</button>
+        <button class="ctab" onclick="switchTab(this,'ch5-resume')">Résumé</button>
+      </div>
+      <div id="ch5-essentiel" class="ctab-content active">
+        <div class="fiche-section">
+          <div class="fiche-section-title">📌 Définitions fondamentales</div>
+          <div class="def-box"><strong>Politique économique</strong><span>Ensemble des décisions prises par les pouvoirs publics pour atteindre des objectifs économiques. Le carré magique de Kaldor : croissance, plein emploi, stabilité des prix, équilibre extérieur.</span></div>
+          <div class="def-box"><strong>Politique budgétaire</strong><span>Utilisation du budget de l'État (recettes fiscales et dépenses publiques) comme outil de régulation économique. Outil principal de l'État en économie.</span></div>
+          <div class="def-box"><strong>Politique monétaire</strong><span>Pilotage de la masse monétaire et des taux d'intérêt par la banque centrale pour stabiliser les prix et soutenir l'activité. Gérée par la BCE pour la zone euro.</span></div>
+          <div class="def-box"><strong>Déficit budgétaire</strong><span>Situation où les dépenses de l'État dépassent ses recettes fiscales. Financé par l'emprunt → augmentation de la dette publique.</span></div>
+          <div class="def-box"><strong>Dette publique</strong><span>Accumulation des déficits passés. En France : ~112% du PIB (2024). Critère Maastricht : dette < 60% du PIB, déficit < 3% du PIB.</span></div>
+          <div class="def-box"><strong>Politique de relance (Keynes)</strong><span>Stimulation de la demande par augmentation des dépenses publiques et/ou baisse des impôts. Logique keynésienne : effet multiplicateur de la dépense publique.</span></div>
+          <div class="def-box"><strong>Politique d'austérité (rigueur)</strong><span>Réduction des dépenses publiques et/ou hausse des impôts pour réduire le déficit. Risque de récession (moins de demande).</span></div>
+          <div class="def-box"><strong>Effet multiplicateur</strong><span>1€ de dépense publique génère plus d'1€ d'activité économique (via effets en chaîne sur la consommation). Keynes : m = 1/(1-c) où c = propension marginale à consommer.</span></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚙️ Mécanismes</div>
+          <div class="mecanism-box"><div class="label">Carré magique de Kaldor (4 objectifs)</div>
+            <ul class="std">
+              <li>Croissance économique forte</li>
+              <li>Plein emploi (faible chômage)</li>
+              <li>Stabilité des prix (faible inflation)</li>
+              <li>Équilibre de la balance des paiements</li>
+            </ul>
+          </div>
+          <div class="mecanism-box"><div class="label">Contraintes de la politique budgétaire en UE</div>
+            <ul class="std">
+              <li>Traité de Maastricht : déficit ≤ 3% du PIB, dette ≤ 60% du PIB</li>
+              <li>Pacte de Stabilité et de Croissance (PSC)</li>
+              <li>TSCG (2012) : règle d'or budgétaire</li>
+            </ul>
+          </div>
+          <div class="mecanism-box"><div class="label">Politique monétaire vs budgétaire</div>
+            <ul class="std">
+              <li>Monétaire : BCE → zone euro → taux d'intérêt</li>
+              <li>Budgétaire : chaque État → territoire national → dépenses/impôts</li>
+              <li>Coordination nécessaire mais tensions (souveraineté nationale vs règles UE)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⭐ À retenir absolument</div>
+          <div class="resume-box"><ul>
+            <li>4 objectifs (Kaldor) : croissance, emploi, stabilité des prix, équilibre extérieur</li>
+            <li>Politique de relance (keynésienne) vs austérité (libérale) : débat central</li>
+            <li>BCE indépendante des gouvernements → outil monétaire non disponible pour chaque État</li>
+            <li>Critères de Maastricht contraignent la politique budgétaire</li>
+            <li>Effet multiplicateur : justification théorique de la relance budgétaire</li>
+          </ul></div>
+        </div>
+      </div>
+      <div id="ch5-mots" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">🔑 Mots-clés</div>
+          <div class="keywords-grid">
+            <div class="kw">Politique budgétaire</div><div class="kw">Politique monétaire</div>
+            <div class="kw">Carré magique</div><div class="kw">Kaldor</div><div class="kw">Keynes</div>
+            <div class="kw">Déficit public</div><div class="kw">Dette publique</div><div class="kw">Multiplicateur</div>
+            <div class="kw">Austérité</div><div class="kw">Relance</div><div class="kw">Maastricht</div>
+            <div class="kw">PSC</div><div class="kw">BCE</div><div class="kw">Stabilisateurs auto.</div>
+          </div>
+        </div>
+      </div>
+      <div id="ch5-exemples" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">💡 Exemples à réutiliser</div>
+          <div class="example-box"><div class="label">Relance keynésienne</div><p>Plan de relance français post-COVID (2020) : 100 milliards € → investissements dans la transition écologique, soutien aux entreprises, formation → logique keynésienne de soutien à la demande.</p></div>
+          <div class="example-box"><div class="label">Austérité</div><p>La Grèce (2010-2015) : plan d'austérité imposé par la Troïka (BCE, FMI, Commission) → coupes budgétaires drastiques → récession de -25% du PIB. Débat sur les effets récessifs de l'austérité.</p></div>
+          <div class="example-box"><div class="label">Stabilisateurs automatiques</div><p>En récession, les allocations chômage augmentent automatiquement → soutien à la demande sans vote du Parlement. Stabilisateur automatique du cycle économique.</p></div>
+        </div>
+      </div>
+      <div id="ch5-pieges" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚠️ Pièges fréquents</div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Croire que la politique monétaire est une politique nationale.</strong> Dans la zone euro, la politique monétaire est gérée par la BCE (niveau européen), pas par chaque État.</p></div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Confondre déficit et dette.</strong> Le déficit = flux annuel (dépenses > recettes). La dette = stock accumulé. La dette augmente chaque année qu'il y a déficit.</p></div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Penser qu'austérité et relance sont toujours opposées.</strong> Dans certains contextes, une réduction ciblée du déficit peut être accompagnée de réformes structurelles favorables à la croissance.</p></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">❓ Questions fréquentes</div>
+          <div class="q-box"><div class="label">Question</div><p>Quelles sont les contraintes qui pèsent sur la politique budgétaire des États membres de l'UE ?</p></div>
+          <div class="q-box"><div class="label">Question</div><p>Comment une politique de relance peut-elle contribuer à la croissance économique ?</p></div>
+          <div class="q-box"><div class="label">Question</div><p>Pourquoi les objectifs de la politique économique peuvent-ils être contradictoires ?</p></div>
+        </div>
+      </div>
+      <div id="ch5-resume" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚡ Résumé ultra-court</div>
+          <div class="resume-box"><ul>
+            <li>Carré magique : 4 objectifs souvent incompatibles entre eux</li>
+            <li>Relance (Keynes) : ↑ dépenses → ↑ demande → ↑ activité (multiplicateur)</li>
+            <li>Austérité : ↓ dépenses → ↓ déficit mais risque de récession</li>
+            <li>BCE : politique monétaire indépendante pour toute la zone euro</li>
+            <li>Maastricht : déficit ≤ 3%, dette ≤ 60% du PIB (contraintes UE)</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH6 ===== -->
+<div id="page-ch6" class="page">
+  <div class="fiche">
+    <div class="fiche-header">
+      <button class="fiche-back" onclick="showPage('programme')">← Retour</button>
+      <div><span class="tag purple" style="margin-right:6px;">Chapitre 6</span><strong>Entreprise et production</strong></div>
+    </div>
+    <div class="fiche-body">
+      <div class="ctabs">
+        <button class="ctab active" onclick="switchTab(this,'ch6-essentiel')">L'essentiel</button>
+        <button class="ctab" onclick="switchTab(this,'ch6-mots')">Mots-clés</button>
+        <button class="ctab" onclick="switchTab(this,'ch6-pieges')">Pièges & Questions</button>
+        <button class="ctab" onclick="switchTab(this,'ch6-resume')">Résumé</button>
+      </div>
+      <div id="ch6-essentiel" class="ctab-content active">
+        <div class="fiche-section">
+          <div class="fiche-section-title">📌 Définitions fondamentales</div>
+          <div class="def-box"><strong>Valeur ajoutée (VA)</strong><span>VA = Production − Consommations intermédiaires. Richesse créée par l'entreprise dans le processus de production. La somme des VA = PIB.</span></div>
+          <div class="def-box"><strong>Coût total, marginal, moyen</strong><span>Coût total = CF + CV. Coût marginal = coût de la dernière unité produite. Coût moyen = CT / quantité produite. L'entreprise maximise le profit quand Cm = Recette marginale.</span></div>
+          <div class="def-box"><strong>Économies d'échelle</strong><span>Baisse du coût moyen quand la production augmente. Avantage des grandes entreprises. Peut mener à des monopoles naturels.</span></div>
+          <div class="def-box"><strong>Innovation</strong><span>Schumpeter : innovation de produit, de procédé, organisationnelle, de marché. Moteur de la destruction créatrice. L'entrepreneur innovant crée des rentes temporaires.</span></div>
+          <div class="def-box"><strong>Destruction créatrice (Schumpeter)</strong><span>Les nouvelles technologies détruisent les anciennes activités tout en créant de nouvelles. Moteur du capitalisme dynamique. Ex : le numérique détruit la presse papier mais crée le web.</span></div>
+          <div class="def-box"><strong>Répartition de la VA</strong><span>La VA est distribuée entre : salariés (salaires), État (impôts), actionnaires (dividendes), entreprise (autofinancement / investissement). Tension entre partage salaires vs profits.</span></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⭐ À retenir absolument</div>
+          <div class="resume-box"><ul>
+            <li>VA = richesse créée = production − consommations intermédiaires</li>
+            <li>Coût marginal = coût de la dernière unité → décision d'optimisation</li>
+            <li>Schumpeter : innovation + destruction créatrice = moteur du capitalisme</li>
+            <li>VA distribuée entre travail, capital, État</li>
+            <li>Économies d'échelle → avantage concurrentiel des grandes firmes</li>
+          </ul></div>
+        </div>
+      </div>
+      <div id="ch6-mots" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">🔑 Mots-clés</div>
+          <div class="keywords-grid">
+            <div class="kw">Valeur ajoutée</div><div class="kw">Coût marginal</div><div class="kw">Économies d'échelle</div>
+            <div class="kw">Innovation</div><div class="kw">Schumpeter</div><div class="kw">Destruction créatrice</div>
+            <div class="kw">Profit</div><div class="kw">Autofinancement</div><div class="kw">Dividende</div>
+            <div class="kw">Consommations intermédiaires</div><div class="kw">Production</div><div class="kw">Coût fixe/variable</div>
+          </div>
+        </div>
+      </div>
+      <div id="ch6-pieges" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚠️ Pièges fréquents</div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Confondre chiffre d'affaires et valeur ajoutée.</strong> Le CA inclut les achats de matières premières. La VA = CA − consommations intermédiaires = richesse vraiment créée.</p></div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Penser que l'innovation ne concerne que la technologie.</strong> L'innovation peut être organisationnelle (management), de marché (nouveaux débouchés), ou de procédé.</p></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">❓ Questions fréquentes</div>
+          <div class="q-box"><div class="label">Question</div><p>Comment la valeur ajoutée est-elle créée et distribuée dans une entreprise ?</p></div>
+          <div class="q-box"><div class="label">Question</div><p>En quoi l'innovation est-elle un moteur de la croissance économique (Schumpeter) ?</p></div>
+        </div>
+      </div>
+      <div id="ch6-resume" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚡ Résumé ultra-court</div>
+          <div class="resume-box"><ul>
+            <li>VA = production − CI → richesse créée → distribuée entre acteurs</li>
+            <li>Profit = VA − salaires − impôts → investissement ou dividendes</li>
+            <li>Schumpeter : innovation → destruction créatrice → dynamisme du capitalisme</li>
+            <li>Économies d'échelle : ↑ production → ↓ coût moyen</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH7 ===== -->
+<div id="page-ch7" class="page">
+  <div class="fiche">
+    <div class="fiche-header">
+      <button class="fiche-back" onclick="showPage('programme')">← Retour</button>
+      <div><span class="tag cyan" style="margin-right:6px;">Chapitre 7</span><strong>Travail et emploi</strong></div>
+    </div>
+    <div class="fiche-body">
+      <div class="ctabs">
+        <button class="ctab active" onclick="switchTab(this,'ch7-essentiel')">L'essentiel</button>
+        <button class="ctab" onclick="switchTab(this,'ch7-mots')">Mots-clés</button>
+        <button class="ctab" onclick="switchTab(this,'ch7-pieges')">Pièges & Questions</button>
+        <button class="ctab" onclick="switchTab(this,'ch7-resume')">Résumé</button>
+      </div>
+      <div id="ch7-essentiel" class="ctab-content active">
+        <div class="fiche-section">
+          <div class="fiche-section-title">📌 Définitions fondamentales</div>
+          <div class="def-box"><strong>Population active</strong><span>Personnes en emploi + chômeurs (cherchent activement un emploi). Taux d'activité = population active / population en âge de travailler × 100.</span></div>
+          <div class="def-box"><strong>Chômage (définition BIT)</strong><span>Sans emploi + disponible pour travailler + en recherche active. Taux de chômage = nb chômeurs / population active × 100. En France : ~7% (2024).</span></div>
+          <div class="def-box"><strong>Types de chômage</strong><span>Frictionnel (transition entre emplois), structurel (inadéquation compétences/besoins), conjoncturel (récession économique), technologique (automatisation).</span></div>
+          <div class="def-box"><strong>Flexibilité du travail</strong><span>Capacité à adapter le travail aux besoins de l'entreprise : flex. quantitative externe (licenciements), interne (horaires), salariale (salaires variables), fonctionnelle (polyvalence).</span></div>
+          <div class="def-box"><strong>SMIC</strong><span>Salaire minimum interprofessionnel de croissance. Garantit un revenu minimal. En France indexé sur l'inflation et les salaires. Débat : aide les travailleurs mais peut réduire l'emploi (coût du travail).</span></div>
+          <div class="def-box"><strong>Cotisations sociales</strong><span>Prélèvements sur les salaires (patronales + salariales) finançant la protection sociale. Le coin fiscal = différence entre coût du travail pour l'employeur et salaire net.</span></div>
+          <div class="def-box"><strong>Segmentation du marché du travail</strong><span>Dualisme entre marché primaire (CDI stables, bons salaires) et marché secondaire (CDD, intérim, salaires bas). Inégalités structurelles entre insiders et outsiders.</span></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⭐ À retenir absolument</div>
+          <div class="resume-box"><ul>
+            <li>Chômage BIT = 3 critères : sans emploi + disponible + recherche active</li>
+            <li>4 types de chômage à distinguer (frictionnel, structurel, conjoncturel, techno.)</li>
+            <li>SMIC : protection mais débat sur les effets sur l'emploi</li>
+            <li>Flexibilité vs sécurité : modèle de flexisécurité danois</li>
+            <li>Dualisme : insiders (CDI) vs outsiders (précaires)</li>
+          </ul></div>
+        </div>
+      </div>
+      <div id="ch7-mots" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">🔑 Mots-clés</div>
+          <div class="keywords-grid">
+            <div class="kw">Chômage</div><div class="kw">BIT</div><div class="kw">Taux d'activité</div>
+            <div class="kw">Flexibilité</div><div class="kw">SMIC</div><div class="kw">Salaire minimum</div>
+            <div class="kw">Cotisations sociales</div><div class="kw">Chômage structurel</div><div class="kw">Flexisécurité</div>
+            <div class="kw">Insiders/outsiders</div><div class="kw">CDI/CDD</div><div class="kw">Précarité</div>
+            <div class="kw">Coût du travail</div><div class="kw">Segmentation</div>
+          </div>
+        </div>
+      </div>
+      <div id="ch7-pieges" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚠️ Pièges fréquents</div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Le taux de chômage ne mesure pas tous les sans-emploi.</strong> Les découragés (ont renoncé à chercher) ne sont pas comptés. Le halo du chômage est plus large que les chiffres officiels.</p></div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Penser que le plein emploi = 0% de chômage.</strong> Le plein emploi correspond à un chômage frictionnel incompressible (~4-5%). Un taux nul est impossible.</p></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">❓ Questions fréquentes</div>
+          <div class="q-box"><div class="label">Question</div><p>Pourquoi la mesure du chômage est-elle difficile et limitée ?</p></div>
+          <div class="q-box"><div class="label">Question</div><p>Montrez que la flexibilité du marché du travail est une notion ambivalente.</p></div>
+        </div>
+      </div>
+      <div id="ch7-resume" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚡ Résumé ultra-court</div>
+          <div class="resume-box"><ul>
+            <li>Pop. active = emploi + chômage ; taux chômage = chômeurs/pop. active</li>
+            <li>4 types : frictionnel, structurel, conjoncturel, technologique</li>
+            <li>Flexibilité : adapter l'emploi aux besoins mais précarité accrue</li>
+            <li>SMIC protège mais débat sur les effets emploi</li>
+            <li>Dualisme : marché primaire (stable) vs secondaire (précaire)</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH8 ===== -->
+<div id="page-ch8" class="page">
+  <div class="fiche">
+    <div class="fiche-header">
+      <button class="fiche-back" onclick="showPage('programme')">← Retour</button>
+      <div><span class="tag red" style="margin-right:6px;">Chapitre 8</span><strong>Inégalités et justice sociale</strong></div>
+    </div>
+    <div class="fiche-body">
+      <div class="ctabs">
+        <button class="ctab active" onclick="switchTab(this,'ch8-essentiel')">L'essentiel</button>
+        <button class="ctab" onclick="switchTab(this,'ch8-mots')">Mots-clés</button>
+        <button class="ctab" onclick="switchTab(this,'ch8-pieges')">Pièges & Questions</button>
+        <button class="ctab" onclick="switchTab(this,'ch8-resume')">Résumé</button>
+      </div>
+      <div id="ch8-essentiel" class="ctab-content active">
+        <div class="fiche-section">
+          <div class="fiche-section-title">📌 Définitions fondamentales</div>
+          <div class="def-box"><strong>Inégalités économiques</strong><span>Disparités dans la répartition des revenus et du patrimoine entre individus ou groupes sociaux. Inégalités de revenus (flux) vs inégalités de patrimoine (stock).</span></div>
+          <div class="def-box"><strong>Coefficient de Gini</strong><span>Mesure les inégalités de revenus. Varie de 0 (égalité parfaite) à 1 (inégalité absolue). France : ~0,29. Plus le Gini est élevé, plus les inégalités sont fortes.</span></div>
+          <div class="def-box"><strong>Courbe de Lorenz</strong><span>Représentation graphique de la distribution des revenus. Plus elle s'éloigne de la diagonale, plus les inégalités sont grandes. Base du calcul du Gini.</span></div>
+          <div class="def-box"><strong>État-providence</strong><span>État qui assure la protection sociale de ses citoyens : assurance maladie, retraites, allocations chômage, allocations familiales. Financement par cotisations et impôts.</span></div>
+          <div class="def-box"><strong>Redistribution</strong><span>Mécanisme par lequel l'État prélève (impôts, cotisations) et reverse (prestations sociales) pour réduire les inégalités. Redistribution horizontale (risques) et verticale (revenus).</span></div>
+          <div class="def-box"><strong>Égalité des chances vs des résultats</strong><span>Égalité des chances : mêmes opportunités de départ pour tous (libérale). Égalité des résultats : réduction des écarts effectifs (socialiste). Tension philosophique fondamentale.</span></div>
+          <div class="def-box"><strong>Pauvreté absolue / relative</strong><span>Pauvreté absolue : privation de besoins essentiels. Pauvreté relative : revenu < 60% du revenu médian national. France : seuil ~1 100€/mois.</span></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">⭐ À retenir absolument</div>
+          <div class="resume-box"><ul>
+            <li>Gini : 0 = égalité parfaite, 1 = inégalité absolue → France ~0,29</li>
+            <li>Redistribution = prélèvements → transferts pour réduire inégalités</li>
+            <li>État-providence : 4 risques couverts (maladie, vieillesse, chômage, famille)</li>
+            <li>Débat : égalité des chances (libéraux) vs égalité des résultats (progressistes)</li>
+            <li>Pauvreté relative = <60% du revenu médian</li>
+          </ul></div>
+        </div>
+      </div>
+      <div id="ch8-mots" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">🔑 Mots-clés</div>
+          <div class="keywords-grid">
+            <div class="kw">Inégalités</div><div class="kw">Gini</div><div class="kw">Lorenz</div>
+            <div class="kw">Redistribution</div><div class="kw">État-providence</div><div class="kw">Protection sociale</div>
+            <div class="kw">Pauvreté relative</div><div class="kw">Égalité des chances</div><div class="kw">RSA</div>
+            <div class="kw">Progressivité fiscale</div><div class="kw">Patrimoine</div><div class="kw">Revenu médian</div>
+          </div>
+        </div>
+      </div>
+      <div id="ch8-pieges" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚠️ Pièges fréquents</div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Confondre inégalités de revenus et de patrimoine.</strong> Les inégalités de patrimoine sont beaucoup plus fortes (top 1% possède ~25% du patrimoine en France). Le patrimoine génère des revenus du capital qui creusent encore les inégalités.</p></div>
+          <div class="piege-box"><div class="label">Piège</div><p><strong>Penser que la redistribution réduit totalement les inégalités.</strong> Elle les atténue (Gini avant redistribution ~0,50, après ~0,29 en France) mais ne les supprime pas.</p></div>
+        </div>
+        <div class="fiche-section">
+          <div class="fiche-section-title">❓ Questions fréquentes</div>
+          <div class="q-box"><div class="label">Question</div><p>Comment l'État peut-il lutter contre les inégalités économiques et sociales ?</p></div>
+          <div class="q-box"><div class="label">Question</div><p>Distinguez égalité des chances et égalité des résultats. Quelle conception défendez-vous ?</p></div>
+          <div class="q-box"><div class="label">Question</div><p>Quelles sont les limites de la redistribution comme outil de justice sociale ?</p></div>
+        </div>
+      </div>
+      <div id="ch8-resume" class="ctab-content">
+        <div class="fiche-section">
+          <div class="fiche-section-title">⚡ Résumé ultra-court</div>
+          <div class="resume-box"><ul>
+            <li>Gini mesure les inégalités ; Lorenz les visualise</li>
+            <li>État-providence corrige via redistribution (impôts → prestations)</li>
+            <li>Inégalités revenus (flux) < inégalités patrimoine (stock)</li>
+            <li>Pauvreté relative = <60% revenu médian (~1100€/mois en France)</li>
+            <li>Débat philosophique : chances (libéral) vs résultats (égalitaire)</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="page-quiz" class="page">
+  <div class="page-header">
+    <h2>🧠 Quiz interactif</h2>
+    <p>Teste tes connaissances sur tout le programme</p>
+  </div>
+  <div class="chapter-selector">
+    <select id="quizChapterSelect" onchange="loadQuiz()">
+      <option value="all">Tous les chapitres</option>
+      <option value="ch1">Ch.1 – Croissance & développement</option>
+      <option value="ch2">Ch.2 – Mondialisation</option>
+      <option value="ch3">Ch.3 – Marché & régulation</option>
+      <option value="ch4">Ch.4 – Financement</option>
+      <option value="ch5">Ch.5 – Politique économique</option>
+      <option value="ch6">Ch.6 – Entreprise & production</option>
+      <option value="ch7">Ch.7 – Travail & emploi</option>
+      <option value="ch8">Ch.8 – Inégalités</option>
+    </select>
+  </div>
+  <div class="quiz-container" id="quizContainer"></div>
+</div>
+
+<!-- ===== FLASHCARDS ===== -->
+<div id="page-flashcards" class="page">
+  <div class="page-header">
+    <h2>🃏 100 notions indispensables</h2>
+    <p>Clique ou survole une carte pour voir la définition</p>
+  </div>
+  <div class="search-box">
+    <span class="icon">🔍</span>
+    <input type="text" placeholder="Rechercher une notion..." id="flashSearch" oninput="filterFlash()">
+  </div>
+  <div class="cards-grid" id="flashcardsGrid"></div>
+</div>
+
+<!-- ===== EXPRESS ===== -->
+<div id="page-express" class="page">
+  <div class="page-header">
+    <h2>⚡ Révision express</h2>
+    <p>Les points essentiels selon le temps disponible</p>
+  </div>
+  <div class="express-tabs">
+    <button class="tab-btn active" onclick="switchExpress(this,'ex-30')">⏱ 30 minutes</button>
+    <button class="tab-btn" onclick="switchExpress(this,'ex-60')">⏰ 1 heure</button>
+    <button class="tab-btn" onclick="switchExpress(this,'ex-veille')">🌙 Veille du bac</button>
+  </div>
+
+  <div id="ex-30" class="express-content active">
+    <div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:var(--r);padding:14px 18px;margin-bottom:20px;">
+      <span style="color:var(--yellow);font-weight:700;">⚡ Révision 30 minutes</span> · Les notions absolument indispensables
+    </div>
+    <div class="express-block"><h3>📈 Croissance & Développement</h3><ul>
+      <li>PIB = valeur totale des biens et services produits sur le territoire en 1 an</li>
+      <li>IDH = espérance de vie + éducation + PIB/hab (0 à 1)</li>
+      <li>Croissance ≠ développement ; progrès technique = moteur principal (Solow)</li>
+    </ul></div>
+    <div class="express-block"><h3>🌍 Mondialisation</h3><ul>
+      <li>Avantage comparatif (Ricardo) = chaque pays se spécialise où il est relativement meilleur</li>
+      <li>FMN + IDE = acteurs clés ; OMC régule</li>
+    </ul></div>
+    <div class="express-block"><h3>🏪 Marché</h3><ul>
+      <li>CPP = 5 conditions ; défaillances : externalités, biens publics, asymétrie info</li>
+      <li>État corrige les défaillances</li>
+    </ul></div>
+    <div class="express-block"><h3>💰 Monnaie & Financement</h3><ul>
+      <li>3 fonctions de la monnaie ; banques créent monnaie via crédits</li>
+      <li>BCE = stabilité des prix (≈2%) via taux directeurs</li>
+    </ul></div>
+    <div class="express-block"><h3>🏛 Politique économique</h3><ul>
+      <li>Carré magique : croissance + emploi + stabilité prix + équilibre extérieur</li>
+      <li>Déficit ≤ 3% PIB, dette ≤ 60% PIB (Maastricht)</li>
+    </ul></div>
+    <div class="express-block"><h3>🏭 Travail, Inégalités</h3><ul>
+      <li>Chômage BIT = 3 critères ; 4 types (frictionnel, structurel, conjoncturel, techno.)</li>
+      <li>Gini : 0 = égalité, 1 = inégalité absolue ; redistribution réduit les inégalités</li>
+    </ul></div>
+  </div>
+
+  <div id="ex-60" class="express-content">
+    <div style="background:rgba(124,109,240,.08);border:1px solid rgba(124,109,240,.2);border-radius:var(--r);padding:14px 18px;margin-bottom:20px;">
+      <span style="color:var(--accent);font-weight:700;">⏰ Révision 1 heure</span> · Programme complet condensé
+    </div>
+    <div class="express-block"><h3>📈 Ch.1 — Croissance & Développement</h3><ul>
+      <li>PIB = C + I + G + (X−M) ; mesure la richesse créée sur le territoire</li>
+      <li>Taux de croissance = (PIBn − PIBn-1) / PIBn-1 × 100</li>
+      <li>IDH = 3 dimensions : longévité + savoir + niveau de vie</li>
+      <li>Sources : facteurs extensifs (K,L) + facteurs intensifs (PGF, progrès technique)</li>
+      <li>Limites croissance : pollution, inégalités, PIB ne mesure pas le bonheur</li>
+      <li>Développement durable : Brundtland 1987 → besoins présents sans compromettre l'avenir</li>
+    </ul></div>
+    <div class="express-block"><h3>🌍 Ch.2 — Mondialisation</h3><ul>
+      <li>Ricardo : avantage comparatif → spécialisation → gains mutuels même si désavantage absolu</li>
+      <li>FMN : chaînes de valeur mondiales (conception, production, distribution dans des pays différents)</li>
+      <li>IDE ≥ 10% du capital → contrôle (≠ portefeuille)</li>
+      <li>Libre-échange vs protectionnisme : gains d'efficience vs protection de l'emploi national</li>
+      <li>OMC : négociations multilatérales pour abaisser les barrières commerciales</li>
+      <li>Risques : dumping social/fiscal, délocalisations, creusement des inégalités</li>
+    </ul></div>
+    <div class="express-block"><h3>🏪 Ch.3 — Marché & Régulation</h3><ul>
+      <li>CPP : atomicité, homogénéité, libre entrée/sortie, transparence, mobilité</li>
+      <li>3 types de défaillances : externalités (pollution), biens publics (phares), asymétrie info (Akerlof)</li>
+      <li>Monopole → prix trop élevé ; oligopole → risque d'entente</li>
+      <li>Instruments : taxes, normes, autorités indépendantes (AMF, ARCEP)</li>
+    </ul></div>
+    <div class="express-block"><h3>💰 Ch.4 — Financement</h3><ul>
+      <li>Monnaie : paiement + mesure + réserve ; M1 = billets + dépôts à vue</li>
+      <li>Création monétaire : banques accordent crédits → créent dépôts ex nihilo</li>
+      <li>BCE : objectif inflation ≈2% ; outils : taux directeurs + QE</li>
+      <li>Financement direct (marchés : actions/obligations) vs indirect (banques : crédits)</li>
+      <li>Action = propriété, dividende variable ; Obligation = dette, intérêt fixe</li>
+    </ul></div>
+    <div class="express-block"><h3>🏛 Ch.5 — Politique économique</h3><ul>
+      <li>Carré de Kaldor : 4 objectifs souvent incompatibles</li>
+      <li>Politique de relance (Keynes) : ↑ dépenses → multiplicateur → ↑ activité</li>
+      <li>Austérité : ↓ déficit mais risque de récession</li>
+      <li>Maastricht : déficit ≤ 3% PIB ; dette ≤ 60% PIB</li>
+      <li>BCE indépendante → politique monétaire ≠ instrument des États</li>
+    </ul></div>
+    <div class="express-block"><h3>🏭 Ch.6 — Entreprise & Production</h3><ul>
+      <li>VA = Production − CI ; somme des VA = PIB</li>
+      <li>VA distribuée : salariés + État + actionnaires + autofinancement</li>
+      <li>Schumpeter : innovation → destruction créatrice → croissance dynamique</li>
+      <li>Économies d'échelle : ↑ quantité → ↓ coût moyen</li>
+    </ul></div>
+    <div class="express-block"><h3>👷 Ch.7 — Travail & Emploi</h3><ul>
+      <li>Pop. active = emploi + chômage ; taux chômage = chômeurs / pop. active</li>
+      <li>Chômage BIT : sans emploi + disponible + recherche active</li>
+      <li>4 types : frictionnel (transition), structurel (compétences), conjoncturel (récession), technologique</li>
+      <li>SMIC : salaire plancher indexé ; débat sur les effets emploi</li>
+      <li>Flexisécurité (Danemark) : flex. élevée + protection forte</li>
+    </ul></div>
+    <div class="express-block"><h3>⚖️ Ch.8 — Inégalités & Justice sociale</h3><ul>
+      <li>Gini : 0→égalité, 1→inégalité (France ≈0,29 après redistribution)</li>
+      <li>Inégalités patrimoine > inégalités revenu</li>
+      <li>État-providence : 4 risques (maladie, vieillesse, chômage, famille)</li>
+      <li>Redistribution verticale (↓ inégalités) + horizontale (mutualisation risques)</li>
+      <li>Pauvreté relative : <60% revenu médian national</li>
+    </ul></div>
+  </div>
+
+  <div id="ex-veille" class="express-content">
+    <div style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);border-radius:var(--r);padding:14px 18px;margin-bottom:20px;">
+      <span style="color:var(--green);font-weight:700;">🌙 Veille du bac</span> · Définitions et mécanismes essentiels
+    </div>
+    <div class="express-block"><h3>Les 15 définitions à connaître parfaitement</h3><ul>
+      <li><strong>PIB</strong> : valeur des B&S finaux produits sur le territoire national en 1 an</li>
+      <li><strong>IDH</strong> : indice composite (longévité + éducation + revenu) de 0 à 1</li>
+      <li><strong>Avantage comparatif</strong> (Ricardo) : spécialisation où l'on est relativement le plus efficace</li>
+      <li><strong>Externalité</strong> : effet sur des tiers non compensé par le marché</li>
+      <li><strong>Bien public</strong> : non rival + non excluable → fourni par l'État</li>
+      <li><strong>Monnaie</strong> : 3 fonctions (paiement, mesure, réserve de valeur)</li>
+      <li><strong>Création monétaire</strong> : les banques créent la monnaie en accordant des crédits</li>
+      <li><strong>Politique budgétaire</strong> : utilisation des dépenses/recettes publiques pour réguler l'économie</li>
+      <li><strong>Multiplicateur keynésien</strong> : 1€ de dépense publique génère plus d'1€ d'activité</li>
+      <li><strong>Valeur ajoutée</strong> : production − consommations intermédiaires</li>
+      <li><strong>Destruction créatrice</strong> (Schumpeter) : l'innovation détruit les anciennes activités</li>
+      <li><strong>Chômage BIT</strong> : sans emploi + disponible + recherche active</li>
+      <li><strong>Coefficient de Gini</strong> : mesure les inégalités de 0 (égalité) à 1 (inégalité)</li>
+      <li><strong>Redistribution</strong> : prélèvements → transferts pour réduire les inégalités</li>
+      <li><strong>Carré magique</strong> (Kaldor) : 4 objectifs → croissance + emploi + stabilité des prix + équilibre extérieur</li>
+    </ul></div>
+    <div class="express-block"><h3>Les 5 mécanismes clés</h3><ul>
+      <li><strong>Cercle vertueux croissance</strong> : investissement → productivité → revenus → consommation → production</li>
+      <li><strong>Création monétaire</strong> : crédit bancaire → dépôt → monnaie scriptural → BCE contrôle via réserves obligatoires</li>
+      <li><strong>Politique de relance</strong> : ↑ G → ↑ demande → ↑ production → ↑ emploi → ↑ revenus (multiplicateur)</li>
+      <li><strong>Marché défaillant</strong> : externalité → taxe Pigouvienne / bien public → État / asymétrie info → réglementation</li>
+      <li><strong>Redistribution</strong> : prélèvements (impôts progressifs + cotisations) → transferts (allocations + services publics) → ↓ inégalités</li>
+    </ul></div>
+    <div class="express-block"><h3>Chiffres clés à retenir</h3><ul>
+      <li>Taux chômage France ≈ 7% ; zone euro ≈ 6%</li>
+      <li>Dette publique France ≈ 112% du PIB (critère Maastricht : 60%)</li>
+      <li>Gini France avant redistribution ≈ 0,50 ; après ≈ 0,29</li>
+      <li>Objectif inflation BCE ≈ 2%</li>
+      <li>IDH France ≈ 0,91 (très élevé)</li>
+      <li>Pauvreté relative France : seuil ≈ 1 100€/mois (60% revenu médian)</li>
+    </ul></div>
+    <div class="express-block"><h3>Auteurs à citer</h3><ul>
+      <li><strong>Ricardo</strong> → avantage comparatif, libre-échange</li>
+      <li><strong>Keynes</strong> → relance budgétaire, multiplicateur, demande effective</li>
+      <li><strong>Solow</strong> → résidu, progrès technique moteur de la croissance</li>
+      <li><strong>Schumpeter</strong> → innovation, destruction créatrice</li>
+      <li><strong>Akerlof</strong> → asymétrie d'information, marché des citrons</li>
+      <li><strong>Kaldor</strong> → carré magique, objectifs politique économique</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ===== BAC ===== -->
+<div id="page-bac" class="page">
+  <div class="page-header">
+    <h2>🎓 Sujets type bac</h2>
+    <p>Questions de réflexion avec plans et éléments de correction</p>
+  </div>
+  <div id="bacSubjects"></div>
+</div>
+
+</main>
+
+<script>
+// ===== DATA =====
+
+const quizData = {
+  ch1: [
+    { q:"Que mesure le PIB ?", opts:["Le bonheur des habitants","La valeur de tous les B&S finaux produits sur le territoire","Le niveau de développement humain","Le revenu des ménages"], a:1, expl:"Le PIB (Produit Intérieur Brut) mesure la valeur de tous les biens et services finaux produits sur un territoire en une année. Il ne mesure pas le bonheur ni les inégalités." },
+    { q:"L'IDH est un indicateur qui mesure :", opts:["Uniquement le revenu","Uniquement la santé","Le développement humain via 3 dimensions (longévité, éducation, revenu)","La productivité du travail"], a:2, expl:"L'IDH (PNUD) combine 3 dimensions : l'espérance de vie (santé), la durée de scolarisation (éducation), et le revenu national brut par habitant (niveau de vie). Il varie de 0 à 1." },
+    { q:"Selon Solow, la principale source de croissance à long terme est :", opts:["L'augmentation de la population active","L'accumulation du capital","Le progrès technique (résidu de Solow)","L'augmentation des heures travaillées"], a:2, expl:"Robert Solow a montré que la majeure partie de la croissance économique ne s'explique pas par l'augmentation des facteurs K et L, mais par un 'résidu' qui représente le progrès technique." },
+    { q:"La croissance durable (Brundtland) signifie :", opts:["Une croissance de 3% minimum chaque année","Croître sans jamais polluer","Répondre aux besoins présents sans compromettre les générations futures","Une croissance uniquement basée sur les énergies renouvelables"], a:2, expl:"La définition du développement durable est issue du rapport Brundtland (1987) : 'répondre aux besoins des générations actuelles sans compromettre la capacité des générations futures à répondre aux leurs'." },
+    { q:"Que signifie la productivité du travail ?", opts:["Le nombre d'heures travaillées","La production par unité de travail (production/nombre de travailleurs)","Le salaire des travailleurs","Le coût du travail pour l'entreprise"], a:1, expl:"La productivité du travail = Production / Nombre de travailleurs (ou heures travaillées). Elle mesure l'efficacité du facteur travail." },
+    { q:"PIB en volume signifie :", opts:["PIB calculé aux prix courants","PIB corrigé de l'inflation (prix constants)","PIB divisé par la population","PIB incluant les services non marchands"], a:1, expl:"Le PIB en volume (ou réel) est calculé à prix constants, ce qui élimine l'effet de l'inflation. C'est lui qui mesure la croissance économique réelle." },
+    { q:"Le paradoxe d'Easterlin montre que :", opts:["La croissance augmente toujours le bonheur","Au-delà d'un seuil, la croissance n'accroît plus le bonheur","Les pays riches sont toujours plus heureux","Le PIB mesure bien le bonheur"], a:1, expl:"Le paradoxe d'Easterlin (économiste américain) montre qu'au-delà d'un certain niveau de revenu, les gains de croissance économique n'augmentent plus le bonheur subjectif des individus." },
+    { q:"Laquelle de ces affirmations est vraie ?", opts:["Croissance = développement","Un pays peut avoir une forte croissance et un faible développement","Plus le PIB est élevé, plus l'IDH est élevé","L'IDH ne tient compte que du revenu"], a:1, expl:"Croissance et développement ne sont pas synonymes. Un pays peut avoir une forte croissance (ex : pays pétroliers) avec de grandes inégalités et un IDH faible. La croissance est nécessaire mais insuffisante." },
+    { q:"L'empreinte écologique mesure :", opts:["Le taux de croissance vert","La pression humaine sur les ressources naturelles de la planète","Le niveau de pollution d'un pays","L'efficacité énergétique d'une économie"], a:1, expl:"L'empreinte écologique mesure la superficie de terres et d'eaux biologiquement productives nécessaires pour produire les ressources consommées et absorber les déchets produits." },
+    { q:"Les facteurs extensifs de croissance sont :", opts:["L'innovation et le progrès technique","L'augmentation des quantités de travail et de capital","L'amélioration de la productivité globale","La formation des travailleurs"], a:1, expl:"Les facteurs extensifs de croissance sont liés à l'augmentation des quantités de facteurs utilisés : plus de travailleurs, plus de machines. Les facteurs intensifs reposent sur l'amélioration de la productivité." }
+  ],
+  ch2: [
+    { q:"L'avantage comparatif selon Ricardo signifie :", opts:["Produire plus efficacement que tous les autres en absolu","Se spécialiser où l'on est relativement le plus efficace","Avoir le coût de production le plus bas","Ne produire que les biens dont on a besoin"], a:1, expl:"Ricardo : chaque pays a intérêt à se spécialiser dans la production pour laquelle il a le plus grand avantage (ou le plus petit désavantage) relatif, même s'il est moins efficace en absolu." },
+    { q:"Un IDE se distingue d'un investissement de portefeuille car :", opts:["Il est plus risqué","Il implique une prise de contrôle (≥10% du capital)","Il est réalisé uniquement dans les pays développés","Il porte uniquement sur des obligations"], a:1, expl:"Un IDE (Investissement Direct à l'Étranger) implique une prise de contrôle ou d'influence sur la gestion (au moins 10% du capital). L'investissement de portefeuille est purement financier, sans contrôle." },
+    { q:"Le dumping social consiste à :", opts:["Vendre à perte pour éliminer la concurrence","Attirer des investissements grâce à de bas salaires et une faible protection sociale","Imiter les produits des concurrents","Manipuler le taux de change pour gagner en compétitivité"], a:1, expl:"Le dumping social désigne la concurrence que font des pays à bas coût de main-d'œuvre et faible protection sociale, rendant leurs produits artificiellement moins chers." },
+    { q:"L'OMC est :", opts:["Une banque internationale","Un fonds d'aide au développement","L'organisation qui régule les échanges commerciaux mondiaux","Une organisation des pays producteurs de matières premières"], a:2, expl:"L'Organisation Mondiale du Commerce régule les règles du commerce international, organise les négociations commerciales et règle les différends entre pays membres." },
+    { q:"La chaîne de valeur mondiale désigne :", opts:["La valeur totale des exportations mondiales","La fragmentation internationale de la production entre plusieurs pays","Le réseau des banques mondiales","Les flux financiers internationaux"], a:1, expl:"La chaîne de valeur mondiale = fragmentation de la production où chaque étape (R&D, fabrication, assemblage, marketing) est réalisée dans le pays offrant le meilleur rapport coût/qualité." },
+    { q:"La désindustrialisation dans les pays développés est principalement causée par :", opts:["L'augmentation des salaires","Les délocalisations vers des pays à bas coûts + gains de productivité","Le manque d'innovation","La baisse de la consommation"], a:1, expl:"La désindustrialisation résulte des délocalisations (transfert de production vers pays à bas coûts) et des gains de productivité (automatisation qui réduit les emplois industriels)." },
+    { q:"Libre-échange et protectionnisme s'opposent sur :", opts:["Les prix intérieurs","L'ouverture ou la fermeture des frontières aux échanges","La politique monétaire","La réglementation des entreprises"], a:1, expl:"Le libre-échange prône la suppression de toutes les barrières aux échanges ; le protectionnisme protège l'économie nationale par des droits de douane, quotas et normes." },
+    { q:"Le FMI a pour mission principale :", opts:["Financer le développement","Réguler le commerce","Assurer la stabilité financière internationale et aider les pays en difficulté","Réduire les inégalités mondiales"], a:2, expl:"Le Fonds Monétaire International surveille la stabilité du système monétaire international, apporte une aide financière aux pays en difficulté de balance des paiements et accompagne les réformes économiques." },
+    { q:"Quel pays est souvent cité comme exemple de dumping fiscal ?", opts:["Allemagne","Irlande (taux IS de 12,5%)","France","Japon"], a:1, expl:"L'Irlande est citée comme exemple de dumping fiscal avec son taux d'impôt sur les sociétés de 12,5%, bien inférieur à la moyenne européenne, attirant des entreprises comme Apple ou Google." },
+    { q:"La balance commerciale est :", opts:["Le total des avoirs d'un pays","La différence entre exportations et importations de biens et services","Le niveau des réserves en devises","Le total des IDE reçus"], a:1, expl:"La balance commerciale = exportations − importations. Un solde positif (excédent) signifie que le pays exporte plus qu'il n'importe. Un solde négatif = déficit commercial." }
+  ],
+  ch3: [
+    { q:"Combien de conditions définissent la concurrence pure et parfaite ?", opts:["3","4","5","6"], a:2, expl:"Les 5 conditions de la CPP : atomicité (nombreux acteurs), homogénéité du produit, libre entrée/sortie du marché, transparence de l'information, et mobilité des facteurs de production." },
+    { q:"Une externalité négative est :", opts:["Un coût supporté uniquement par l'entreprise","Un effet négatif sur des tiers non compensé par le marché","Une perte de profit","Un impôt sur la production"], a:1, expl:"Une externalité négative = effet négatif d'une activité sur des tiers (ex : pollution), sans que ceux-ci soient compensés. Le marché ne tient pas compte de ce coût social → défaillance." },
+    { q:"Un bien public est caractérisé par :", opts:["Son prix élevé","Sa non-rivalité et sa non-excluabilité","Sa rareté","Sa production par des entreprises privées"], a:1, expl:"Un bien public = non rival (une personne l'utilise sans priver les autres) + non excluable (on ne peut pas empêcher quelqu'un d'y accéder). Ex : défense nationale, phares maritimes." },
+    { q:"Le 'marché des citrons' d'Akerlof illustre :", opts:["La spéculation sur les matières premières","L'asymétrie d'information sur le marché des voitures d'occasion","Les bulles spéculatives","La concurrence monopolistique"], a:1, expl:"Akerlof (prix Nobel 2001) montre que sur le marché des voitures d'occasion, le vendeur connaît la qualité du véhicule mais pas l'acheteur → sélection adverse : seules les 'mauvaises' voitures restent." },
+    { q:"La taxe Pigouvienne est utilisée pour :", opts:["Financer les biens publics","Corriger les externalités négatives en internalisant les coûts sociaux","Protéger les industries nationales","Réduire le chômage"], a:1, expl:"Arthur Pigou a proposé de corriger les externalités négatives (ex : pollution) par une taxe égale au coût social de l'activité. Cela 'internalise' l'externalité dans le prix de marché." },
+    { q:"L'Autorité de la concurrence en France sanctionne :", opts:["Les entreprises qui exportent trop","Les ententes entre entreprises et les abus de position dominante","Les entreprises qui ne respectent pas les normes environnementales","Le non-paiement des impôts"], a:1, expl:"L'Autorité de la concurrence veille au respect des règles de concurrence : elle sanctionne les cartels (ententes illicites), les abus de position dominante et contrôle les fusions-acquisitions." },
+    { q:"L'aléa moral correspond à :", opts:["Le risque de perdre de l'argent en bourse","Le comportement irresponsable d'un agent sachant qu'il est protégé (assurance)","L'incertitude sur les prix futurs","La fraude fiscale"], a:1, expl:"L'aléa moral = un agent protégé prend plus de risques car il n'en supporte pas les conséquences. Ex : un assuré conduit moins prudemment, une banque prend plus de risques si elle sait être sauvée." },
+    { q:"Quelle institution régule le marché financier en France ?", opts:["La BCE","La Banque de France","L'AMF (Autorité des marchés financiers)","Le Ministère des finances"], a:2, expl:"L'AMF (Autorité des marchés financiers) est l'autorité indépendante qui régule le marché boursier français : protection des investisseurs, surveillance des marchés, information des épargnants." },
+    { q:"Un monopole naturel se justifie quand :", opts:["L'État veut contrôler un secteur","Les coûts fixes sont si élevés qu'un seul producteur est plus efficace","Le produit est unique","Les exportations sont importantes"], a:1, expl:"Un monopole naturel existe quand les coûts fixes sont très élevés (ex : réseau ferroviaire, électricité) et qu'il serait inefficace de dupliquer l'infrastructure → un seul offreur est optimal." },
+    { q:"La sélection adverse est un problème qui survient :", opts:["Après la signature d'un contrat","Avant la signature, à cause de l'information asymétrique","Pendant la production","Lors de la distribution"], a:1, expl:"La sélection adverse (ou anti-sélection) se produit avant la transaction : l'asymétrie d'information fait que les 'mauvais risques' chassent les bons (ex : assurance : les malades s'assurent plus)." }
+  ],
+  ch4: [
+    { q:"Quelles sont les 3 fonctions de la monnaie ?", opts:["Épargne, investissement, consommation","Intermédiaire des échanges, unité de compte, réserve de valeur","Paiement, crédit, spéculation","Production, distribution, consommation"], a:1, expl:"La monnaie remplit 3 fonctions : intermédiaire des échanges (facilite les transactions), unité de compte (mesure les valeurs), réserve de valeur (permet de différer les achats)." },
+    { q:"Comment les banques commerciales créent-elles de la monnaie ?", opts:["En imprimant des billets","En accordant des crédits (les prêts font les dépôts)","En collectant l'épargne des ménages","En vendant des obligations d'État"], a:1, expl:"Les banques commerciales créent de la monnaie scripturale ex nihilo en accordant des crédits : elles inscrivent sur le compte de l'emprunteur une somme correspondant au crédit, sans besoin d'épargne préalable." },
+    { q:"L'objectif principal de la BCE est :", opts:["Maximiser la croissance","Réduire le chômage","Maintenir la stabilité des prix (inflation ≈ 2%)","Financer les déficits publics"], a:2, expl:"L'objectif principal de la BCE (fixé par le Traité de Maastricht) est la stabilité des prix, définie comme un taux d'inflation proche de 2% à moyen terme dans la zone euro." },
+    { q:"M1 correspond à :", opts:["Tous les actifs financiers","Billets + pièces + dépôts à vue","Épargne à long terme","Actions et obligations"], a:1, expl:"M1 = masse monétaire au sens strict = billets et pièces en circulation + dépôts à vue (comptes courants). C'est la monnaie la plus 'liquide'." },
+    { q:"La différence entre action et obligation est :", opts:["L'action est plus sûre","L'action = propriété (dividende variable) ; obligation = dette (intérêt fixe)","Les deux sont identiques","L'obligation rapporte plus en général"], a:1, expl:"Action = titre de propriété d'une part du capital d'une entreprise → dividende variable selon les profits. Obligation = titre de dette → intérêts fixes. L'actionnaire est propriétaire, l'obligataire est créancier." },
+    { q:"Le QE (Quantitative Easing) consiste à :", opts:["Augmenter les impôts","Réduire les dépenses publiques","La banque centrale rachète des titres pour injecter des liquidités","Plafonner les taux d'intérêt"], a:2, expl:"L'assouplissement quantitatif (QE) = la banque centrale achète massivement des titres (obligations d'État, privées) sur les marchés pour injecter des liquidités et stimuler le crédit et l'économie." },
+    { q:"Un taux directeur bas de la BCE encourage :", opts:["L'épargne","Le remboursement des dettes","L'investissement et la consommation à crédit","La déflation"], a:2, expl:"Des taux directeurs bas → les banques empruntent moins cher à la BCE → elles prêtent à des taux plus bas → les entreprises et ménages investissent et consomment davantage à crédit." },
+    { q:"Le financement désintermédié signifie :", opts:["Le financement par les banques","Le financement direct via les marchés financiers (sans intermédiaire bancaire)","Le financement public","L'autofinancement"], a:1, expl:"La désintermédiation = les agents économiques se financent directement sur les marchés (émission d'actions, d'obligations) sans passer par les banques. Phénomène croissant depuis les années 1980." },
+    { q:"L'inflation avantage les :", opts:["Épargnants","Créanciers","Débiteurs (emprunteurs)","Retraités à pension fixe"], a:2, expl:"L'inflation érose la valeur réelle des dettes : les débiteurs remboursent en monnaie dévalorisée. Les créanciers (prêteurs) et les détenteurs de revenus fixes (retraites) sont les perdants de l'inflation." },
+    { q:"Le risque systémique dans le secteur bancaire signifie :", opts:["Chaque banque fait faillite indépendamment","La faillite d'une banque peut provoquer une cascade de faillites dans tout le système","Un risque propre à chaque banque","Le risque de cyber-attaque"], a:1, expl:"Le risque systémique = la faillite d'un acteur peut déclencher une crise en chaîne dans tout le système financier (via l'interconnexion des banques). C'est pourquoi les États sauvent parfois les grandes banques." }
+  ],
+  ch5: [
+    { q:"Le carré magique de Kaldor regroupe :", opts:["Les 4 secteurs de l'économie","Les 4 objectifs de la politique économique","Les 4 instruments fiscaux","Les 4 institutions européennes"], a:1, expl:"Le carré magique de Kaldor représente les 4 objectifs fondamentaux de la politique économique : croissance, plein emploi, stabilité des prix (faible inflation), équilibre de la balance des paiements." },
+    { q:"La politique de relance keynésienne repose sur :", opts:["La réduction des dépenses publiques","L'augmentation des dépenses publiques pour stimuler la demande","La hausse des taux d'intérêt","La réduction des impôts uniquement sur les entreprises"], a:1, expl:"Keynes préconise de soutenir la demande globale en période de récession : l'État augmente ses dépenses (relance budgétaire) → effet multiplicateur → ↑ production → ↑ emploi." },
+    { q:"Les critères de Maastricht imposent :", opts:["Déficit ≤ 5% et dette ≤ 80%","Déficit ≤ 3% et dette ≤ 60% du PIB","Déficit ≤ 2% et dette ≤ 50%","Déficit ≤ 4% et dette ≤ 100%"], a:1, expl:"Le Traité de Maastricht (1992) fixe les critères de convergence : déficit public annuel ≤ 3% du PIB et dette publique ≤ 60% du PIB. Ces règles contraignent la politique budgétaire des États membres." },
+    { q:"Un stabilisateur automatique est :", opts:["Une règle budgétaire constitutionnelle","Un mécanisme qui atténue les fluctuations sans intervention discrétionnaire (ex : allocations chômage)","Un outil de la BCE","Un plafond de dépenses publiques"], a:1, expl:"Les stabilisateurs automatiques agissent sans décision politique : en récession, les allocations chômage augmentent et les recettes fiscales baissent automatiquement → soutien à la demande." },
+    { q:"La dette publique est :", opts:["Le déficit annuel de l'État","L'accumulation des déficits passés (stock)","Les dettes des ménages","Les dettes des entreprises publiques"], a:1, expl:"La dette publique = stock cumulé des emprunts de l'État (accumulation des déficits annuels). En France ~112% du PIB. Le déficit = flux annuel ; la dette = stock." },
+    { q:"La politique monétaire dans la zone euro est gérée par :", opts:["Chaque gouvernement national","La Commission européenne","La BCE de manière indépendante","Le FMI"], a:2, expl:"Dans la zone euro, la politique monétaire est une compétence exclusive de la BCE (Banque Centrale Européenne), qui est indépendante des gouvernements pour préserver sa crédibilité anti-inflationniste." },
+    { q:"L'effet multiplicateur (Keynes) signifie que :", opts:["Les dépenses publiques sont inutiles","1€ de dépense publique génère plus d'1€ d'activité économique","Réduire les impôts stimule toujours l'économie","Les dépenses militaires relancent l'économie"], a:1, expl:"Le multiplicateur keynésien : 1€ dépensé par l'État → revenus pour les ménages → consommation → revenus pour d'autres → etc. L'effet total est supérieur à la dépense initiale (multiplicateur > 1)." },
+    { q:"Une politique d'austérité vise :", opts:["À augmenter les dépenses sociales","À réduire le déficit public par la baisse des dépenses et/ou hausse des impôts","À stimuler la demande","À nationaliser les entreprises"], a:1, expl:"L'austérité budgétaire = réduction des dépenses publiques et/ou hausse des prélèvements pour réduire le déficit. Risque de récession (effet récessif) si appliquée en période de faible croissance." },
+    { q:"Politique budgétaire et politique monétaire diffèrent car :", opts:["Elles ont les mêmes instruments","La politique monétaire est gérée au niveau national, la budgétaire au niveau européen","La politique budgétaire est nationale, la monétaire est européenne (BCE)","Elles ont les mêmes objectifs"], a:2, expl:"Distinction fondamentale : politique budgétaire = chaque État souverain (dépenses + impôts) ; politique monétaire = BCE pour toute la zone euro (taux directeurs). D'où des tensions de coordination." },
+    { q:"La 'règle d'or budgétaire' (TSCG 2012) impose :", opts:["Un budget en excédent permanent","L'équilibre structurel du budget (déficit structurel ≤ 0,5% PIB)","Un plafond de dépenses","L'interdiction des emprunts publics"], a:1, expl:"Le TSCG (Traité sur la Stabilité, la Coordination et la Gouvernance) signé en 2012 impose une règle d'or : le déficit structurel ne doit pas dépasser 0,5% du PIB, à inscrire dans les Constitutions nationales." }
+  ],
+  ch6: [
+    { q:"La valeur ajoutée d'une entreprise est :", opts:["Le chiffre d'affaires total","La production moins les consommations intermédiaires","Le bénéfice net","Le montant des salaires versés"], a:1, expl:"VA = Production − Consommations intermédiaires. Elle mesure la richesse créée par l'entreprise. La somme de toutes les VA = PIB. Elle diffère du CA qui inclut la valeur des achats." },
+    { q:"La destruction créatrice selon Schumpeter signifie :", opts:["La destruction de l'environnement par la production","L'innovation détruit les anciennes activités et en crée de nouvelles","La concurrence détruit les entreprises inefficaces","Les crises économiques sont nécessaires"], a:1, expl:"Schumpeter (1942) : l'innovation est le moteur du capitalisme. Elle détruit les structures économiques existantes (ex : le numérique détruit la presse papier) tout en créant de nouvelles activités." },
+    { q:"Les économies d'échelle correspondent à :", opts:["La baisse de production en période de crise","La baisse du coût moyen quand la production augmente","L'augmentation des coûts fixes","La réduction du nombre d'employés"], a:1, expl:"Les économies d'échelle = quand la production augmente, le coût unitaire moyen diminue (les coûts fixes sont répartis sur plus d'unités). Avantage majeur des grandes entreprises." },
+    { q:"La VA est distribuée entre :", opts:["État et actionnaires uniquement","Salariés, État (impôts), actionnaires et autofinancement","Clients et fournisseurs","Salariés et banquiers"], a:1, expl:"La valeur ajoutée est répartie entre les différentes parties prenantes : les salariés (salaires), l'État (impôts et taxes), les actionnaires (dividendes) et l'entreprise elle-même (épargne/autofinancement)." },
+    { q:"Le coût marginal est :", opts:["Le coût total divisé par la quantité","Le coût de production de la dernière unité","Le coût fixe par unité","Le coût moyen de l'ensemble de la production"], a:1, expl:"Le coût marginal = coût de production de la dernière unité supplémentaire. C'est une notion clé pour la décision de production : on produit tant que le coût marginal < recette marginale." },
+    { q:"L'innovation de procédé consiste à :", opts:["Lancer un nouveau produit","Améliorer le processus de production pour réduire les coûts","Entrer sur un nouveau marché","Réorganiser la structure de l'entreprise"], a:1, expl:"L'innovation de procédé (Schumpeter) = amélioration des méthodes de fabrication pour produire mieux et/ou moins cher. Ex : introduction de robots dans les usines automobiles." },
+    { q:"L'autofinancement désigne :", opts:["Le financement par les banques","L'utilisation des profits non distribués pour financer les investissements","L'émission d'actions en bourse","L'emprunt obligataire"], a:1, expl:"L'autofinancement = financement des investissements par les bénéfices non distribués (mis en réserve). Il préserve l'indépendance financière de l'entreprise (pas d'endettement ni de dilution du capital)." },
+    { q:"Un monopole naturel se crée principalement à cause de :", opts:["La protection gouvernementale","Les droits de propriété intellectuelle","Des coûts fixes très élevés créant des économies d'échelle massives","La supériorité technologique"], a:2, expl:"Un monopole naturel résulte de coûts fixes considérables (réseau électrique, ferroviaire) : il est plus efficace d'avoir un seul producteur que plusieurs, car les économies d'échelle sont très importantes." },
+    { q:"La somme des valeurs ajoutées de toutes les entreprises est égale à :", opts:["La masse salariale nationale","Le PIB","Le chiffre d'affaires national","Le revenu disponible des ménages"], a:1, expl:"Méthode de calcul du PIB par la production : PIB = Σ valeurs ajoutées de toutes les unités productives. C'est pourquoi la VA est si fondamentale : elle relie microéconomie et macroéconomie." },
+    { q:"La R&D est liée à la croissance car :", opts:["Elle réduit les coûts salariaux","Elle génère des innovations → progrès technique → croissance à long terme","Elle augmente les exportations","Elle réduit les inégalités"], a:1, expl:"La R&D (Recherche et Développement) produit des innovations qui améliorent la productivité globale des facteurs (PGF). C'est le principal moteur de la croissance endogène (Romer, Lucas)." }
+  ],
+  ch7: [
+    { q:"Selon le BIT, un chômeur est quelqu'un qui :", opts:["N'a pas travaillé du tout dans la semaine","Est sans emploi ET disponible ET en recherche active","Reçoit des allocations chômage","A perdu son emploi suite à un licenciement"], a:1, expl:"Définition internationale (BIT) du chômage : 3 critères cumulatifs → être sans emploi (pas d'activité rémunérée, même partielle) + être disponible pour travailler + rechercher activement un emploi." },
+    { q:"Le chômage structurel est causé par :", opts:["Une récession économique","L'inadéquation entre les compétences des chômeurs et les besoins des entreprises","Une transition entre deux emplois","L'automatisation des tâches"], a:1, expl:"Le chômage structurel résulte de déséquilibres profonds du marché du travail : inadéquation des qualifications, rigidités salariales, segmentation. Il persiste même en période de croissance." },
+    { q:"La flexisécurité est un modèle qui combine :", opts:["Flexibilité maximale et protection minimale","Forte protection sans flexibilité","Flexibilité élevée pour les employeurs et forte protection sociale pour les salariés","Salaires flexibles et emploi stable"], a:2, expl:"La flexisécurité (modèle danois) = forte flexibilité du marché du travail (facilité de licenciement) + forte protection des chômeurs (allocation élevée) + politique active d'emploi (formation)." },
+    { q:"Le SMIC est indexé sur :", opts:["Le PIB","L'inflation et l'évolution des salaires","Les profits des entreprises","Le taux de chômage"], a:1, expl:"Le SMIC (Salaire Minimum Interprofessionnel de Croissance) est revalorisé chaque 1er janvier selon l'inflation (IPC) et la moitié des gains de pouvoir d'achat du salaire horaire ouvrier de base." },
+    { q:"La dualisation du marché du travail désigne :", opts:["La division entre secteur public et privé","La coexistence d'un marché primaire (CDI stables) et secondaire (emplois précaires)","La différence de salaire entre hommes et femmes","La spécialisation des travailleurs"], a:1, expl:"La dualisation = segmentation entre le marché primaire (CDI, salaires élevés, bonnes conditions) et le marché secondaire (CDD, intérim, bas salaires, précarité). Les 'insiders' vs 'outsiders'." },
+    { q:"Le taux d'activité mesure :", opts:["Le pourcentage de la population qui travaille","La part des actifs dans la population en âge de travailler","Le taux de chômage","La productivité des travailleurs"], a:1, expl:"Taux d'activité = (population active / population en âge de travailler) × 100. Il mesure la proportion de personnes qui participent au marché du travail (emploi + recherche d'emploi)." },
+    { q:"Le 'halo du chômage' désigne :", opts:["Les chômeurs indemnisés","Les personnes proches du chômage non comptabilisées (découragés, sous-emploi)","Les chômeurs de longue durée","Les emplois précaires"], a:1, expl:"Le halo du chômage = personnes en situation précaire vis-à-vis de l'emploi mais non comptées dans le chômage BIT : travailleurs à temps partiel subi, découragés qui ont renoncé à chercher." },
+    { q:"Le chômage frictionnel est :", opts:["Inévitable, lié aux transitions normales entre emplois","Un signe de crise économique grave","Causé par les nouvelles technologies","Le résultat de salaires trop élevés"], a:0, expl:"Le chômage frictionnel est incompressible : il correspond au temps de transition normal entre deux emplois (recherche d'emploi, délai d'embauche). Il existe même en situation de quasi-plein emploi." },
+    { q:"La flexibilité quantitative externe consiste à :", opts:["Modifier les horaires de travail","Embaucher et licencier selon les besoins de l'entreprise","Varier les salaires","Polyvalence des travailleurs"], a:1, expl:"La flexibilité quantitative externe = ajustement des effectifs selon l'activité (embauches en période de croissance, licenciements en période de baisse d'activité). Le marché du travail est régulé par la quantité d'emplois." },
+    { q:"Les cotisations sociales patronales :", opts:["Sont payées uniquement par le salarié","Financent la protection sociale et constituent un coût du travail pour l'entreprise","Sont versées directement aux salariés","Financent uniquement les retraites"], a:1, expl:"Les cotisations sociales patronales (≈ 45% du salaire brut en France) sont payées par l'employeur en plus du salaire brut. Elles financent la protection sociale et constituent une composante majeure du 'coût du travail'." }
+  ],
+  ch8: [
+    { q:"Le coefficient de Gini vaut 0 quand :", opts:["L'inégalité est maximale","L'égalité est parfaite (tous les revenus sont identiques)","La moitié de la population possède tout","Il n'y a pas de redistribution"], a:1, expl:"Le coefficient de Gini varie de 0 à 1 : 0 = égalité parfaite (tous ont le même revenu) ; 1 = inégalité absolue (une seule personne a tout le revenu). La France a un Gini d'environ 0,29 après redistribution." },
+    { q:"La pauvreté relative en France est définie comme avoir un revenu :", opts:["Inférieur à 500€/mois","Inférieur à 50% du SMIC","Inférieur à 60% du revenu médian","Inférieur à 1 500€/mois"], a:2, expl:"La pauvreté relative = avoir un niveau de vie inférieur à 60% du revenu médian national. En France, ce seuil correspond à environ 1 100€ par mois (2024). Environ 15% des Français sont sous ce seuil." },
+    { q:"L'État-providence couvre principalement 4 risques :", opts:["Guerre, famine, catastrophe, épidémie","Maladie, vieillesse, chômage, famille","Chômage, pauvreté, accident, vieillesse","Maladie, invalidité, logement, éducation"], a:1, expl:"L'État-providence couvre les 4 grands risques sociaux : risque maladie (assurance maladie), risque vieillesse (retraites), risque chômage (allocations), risque familial (allocations familiales, congé maternité)." },
+    { q:"La redistribution verticale vise à :", opts:["Répartir les risques entre individus","Réduire les inégalités de revenus entre riches et pauvres","Financer les services publics","Redistribuer entre générations"], a:1, expl:"La redistribution verticale = transferts des hauts revenus vers les bas revenus (impôt progressif → allocations sociales). Elle réduit les inégalités. La redistribution horizontale = mutualisation des risques." },
+    { q:"La progressivité de l'impôt signifie :", opts:["Tous paient le même taux","Plus on gagne, plus le taux d'imposition est élevé","L'impôt augmente avec le nombre d'enfants","L'impôt diminue progressivement"], a:1, expl:"Un impôt progressif = le taux augmente avec le revenu (tranches d'imposition). En France, l'IR est progressif (de 0% à 45%). Il est plus redistributif qu'un impôt proportionnel (taux unique)." },
+    { q:"Les inégalités de patrimoine sont :", opts:["Inférieures aux inégalités de revenus","Similaires aux inégalités de revenus","Supérieures aux inégalités de revenus","Inexistantes dans les pays développés"], a:2, expl:"Les inégalités de patrimoine (richesse accumulée) sont beaucoup plus fortes que les inégalités de revenus. En France, les 10% les plus riches possèdent ~50% du patrimoine total (vs ~25% des revenus)." },
+    { q:"L'égalité des chances (conception libérale) signifie :", opts:["Tous ont le même résultat économique","Mêmes opportunités de départ pour tous, quelles que soient les origines sociales","Tout le monde est traité de manière identique","L'État garantit un revenu minimal"], a:1, expl:"L'égalité des chances = garantir des opportunités identiques au départ (éducation, santé) sans corriger les résultats. Vision libérale qui accepte les inégalités si elles résultent d'efforts individuels." },
+    { q:"Le RSA (Revenu de Solidarité Active) est un instrument de :", opts:["Politique monétaire","Relance économique","Redistribution et lutte contre la pauvreté","Politique de l'emploi structurelle"], a:2, expl:"Le RSA est une prestation sociale qui garantit un revenu minimum aux personnes sans ressources ou à faibles revenus. Il vise à lutter contre la pauvreté et à inciter à reprendre un emploi." },
+    { q:"La courbe de Lorenz représente :", opts:["La relation entre croissance et inflation","La distribution cumulative des revenus (plus elle s'éloigne de la diagonale, plus les inégalités sont fortes)","L'évolution du chômage","La relation entre offre et demande"], a:1, expl:"La courbe de Lorenz représente graphiquement la distribution des revenus : en abscisses la part cumulée de la population (du plus pauvre au plus riche), en ordonnées la part cumulée des revenus. La diagonale = égalité parfaite." },
+    { q:"Un effet de trappes à pauvreté signifie :", opts:["Les pauvres ne veulent pas travailler","Les aides sociales peuvent décourager le retour à l'emploi (perte des allocations en travaillant)","La pauvreté est héréditaire","Les impôts sont trop élevés pour les pauvres"], a:1, expl:"La trappe à pauvreté = situation où reprendre un emploi (peu rémunéré) entraîne la perte d'allocations telles que le revenu net reste proche ou inférieur à ce qu'on percevait sans travailler → désincitation au travail." }
+  ]
+};
+
+const flashcardsData = [
+  // CH1
+  {n:1, notion:"PIB", ch:"Croissance", def:"Valeur totale des biens et services finaux produits sur un territoire en une année. Mesure la richesse créée."},
+  {n:2, notion:"IDH", ch:"Croissance", def:"Indice de Développement Humain : combine espérance de vie, éducation et revenu par habitant. Varie de 0 à 1."},
+  {n:3, notion:"Croissance économique", ch:"Croissance", def:"Augmentation durable et soutenue du PIB en volume (hors inflation). Moteur : travail, capital, progrès technique."},
+  {n:4, notion:"Développement économique", ch:"Croissance", def:"Transformation structurelle améliorant les conditions de vie (santé, éducation, niveau de vie). Plus large que la croissance."},
+  {n:5, notion:"Progrès technique", ch:"Croissance", def:"Amélioration des procédés de production. Principal moteur de la croissance à LT (résidu de Solow)."},
+  {n:6, notion:"Productivité du travail", ch:"Croissance", def:"Production / nombre de travailleurs. Mesure l'efficacité du facteur travail."},
+  {n:7, notion:"Développement durable", ch:"Croissance", def:"Répondre aux besoins présents sans compromettre la capacité des générations futures (Brundtland, 1987)."},
+  {n:8, notion:"Empreinte écologique", ch:"Croissance", def:"Superficie de terres nécessaire pour produire les ressources consommées et absorber les déchets d'une population."},
+  {n:9, notion:"PGF", ch:"Croissance", def:"Productivité Globale des Facteurs = résidu de Solow. Mesure l'efficacité d'utilisation combinée du travail et du capital."},
+  {n:10, notion:"Résidu de Solow", ch:"Croissance", def:"Part de la croissance non expliquée par K et L = progrès technique. Source principale de croissance à long terme."},
+  // CH2
+  {n:11, notion:"Mondialisation", ch:"Mondialisation", def:"Intégration croissante des économies mondiales via les échanges de biens, services, capitaux et personnes."},
+  {n:12, notion:"Avantage comparatif", ch:"Mondialisation", def:"Ricardo : chaque pays se spécialise où il est relativement le plus efficace → gains mutuels à l'échange."},
+  {n:13, notion:"FMN", ch:"Mondialisation", def:"Firme MultiNationale : entreprise présente dans plusieurs pays via des filiales. Acteur clé des IDE et chaînes de valeur."},
+  {n:14, notion:"IDE", ch:"Mondialisation", def:"Investissements Directs à l'Étranger : prise de contrôle (≥10% capital) d'une entreprise étrangère."},
+  {n:15, notion:"Libre-échange", ch:"Mondialisation", def:"Suppression des barrières aux échanges internationaux. Favorisé par l'OMC, fondé sur les avantages comparatifs."},
+  {n:16, notion:"Protectionnisme", ch:"Mondialisation", def:"Protection de l'économie nationale par droits de douane, quotas, normes. Protège l'emploi mais réduit l'efficience."},
+  {n:17, notion:"OMC", ch:"Mondialisation", def:"Organisation Mondiale du Commerce : régule les échanges, organise les négociations, règle les différends."},
+  {n:18, notion:"Dumping", ch:"Mondialisation", def:"Pratique de concurrence déloyale : vente à prix anormalement bas ou concurrence par les bas salaires/standards."},
+  {n:19, notion:"Désindustrialisation", ch:"Mondialisation", def:"Recul de l'industrie dans l'emploi et le PIB des pays développés (délocalisations + gains de productivité)."},
+  {n:20, notion:"Chaîne de valeur mondiale", ch:"Mondialisation", def:"Fragmentation internationale de la production : chaque étape réalisée là où c'est le plus efficace."},
+  // CH3
+  {n:21, notion:"Marché", ch:"Marché", def:"Lieu de rencontre entre offreurs et demandeurs. Le prix d'équilibre s'établit où offre = demande."},
+  {n:22, notion:"CPP", ch:"Marché", def:"Concurrence Pure et Parfaite : modèle théorique avec 5 conditions (atomicité, homogénéité, libre entrée, transparence, mobilité)."},
+  {n:23, notion:"Monopole", ch:"Marché", def:"Un seul offreur face à de nombreux demandeurs. Prix au-dessus du coût marginal → inefficacité."},
+  {n:24, notion:"Oligopole", ch:"Marché", def:"Marché dominé par quelques grandes firmes. Risque d'ententes anticoncurrentielles."},
+  {n:25, notion:"Externalité", ch:"Marché", def:"Effet d'une activité sur des tiers non compensé par le marché. Négative (pollution) ou positive (vaccination)."},
+  {n:26, notion:"Bien public", ch:"Marché", def:"Non rival + non excluable. L'État le produit car le marché ne le fournirait pas (ex : défense nationale)."},
+  {n:27, notion:"Asymétrie d'information", ch:"Marché", def:"Un acteur a plus d'informations que l'autre. Cause sélection adverse et aléa moral."},
+  {n:28, notion:"Sélection adverse", ch:"Marché", def:"Avant la transaction : les 'mauvais risques' chassent les bons à cause de l'information asymétrique (Akerlof)."},
+  {n:29, notion:"Aléa moral", ch:"Marché", def:"Après la transaction : un agent protégé prend plus de risques car il n'en supporte pas les conséquences."},
+  {n:30, notion:"Taxe Pigouvienne", ch:"Marché", def:"Taxe qui corrige les externalités négatives en internalisant le coût social dans le prix de marché."},
+  // CH4
+  {n:31, notion:"Monnaie", ch:"Financement", def:"Actif remplissant 3 fonctions : intermédiaire des échanges, unité de compte, réserve de valeur."},
+  {n:32, notion:"Création monétaire", ch:"Financement", def:"Les banques créent de la monnaie ex nihilo en accordant des crédits. 'Les prêts font les dépôts'."},
+  {n:33, notion:"BCE", ch:"Financement", def:"Banque Centrale Européenne : politique monétaire de la zone euro. Objectif : stabilité des prix (≈2%)."},
+  {n:34, notion:"Taux directeur", ch:"Financement", def:"Taux fixé par la BCE pour les prêts aux banques. Outil principal de la politique monétaire."},
+  {n:35, notion:"Inflation", ch:"Financement", def:"Hausse généralisée et durable des prix. Mesurée par l'IPC. Érosion du pouvoir d'achat des revenus fixes."},
+  {n:36, notion:"M1", ch:"Financement", def:"Masse monétaire au sens strict : billets + pièces + dépôts à vue."},
+  {n:37, notion:"Financement direct", ch:"Financement", def:"Agents se financent sur les marchés (actions, obligations) sans intermédiaire bancaire. Désintermédiation."},
+  {n:38, notion:"Financement indirect", ch:"Financement", def:"Intermédiation bancaire : les banques collectent l'épargne et accordent des crédits."},
+  {n:39, notion:"Action", ch:"Financement", def:"Titre de propriété d'une part du capital d'une entreprise. Donne droit à des dividendes variables."},
+  {n:40, notion:"Obligation", ch:"Financement", def:"Titre de dette émis par une entreprise ou l'État. Verse des intérêts fixes à son détenteur."},
+  // CH5
+  {n:41, notion:"Politique budgétaire", ch:"Politique éco.", def:"Utilisation du budget (dépenses + recettes) par l'État pour réguler l'activité économique."},
+  {n:42, notion:"Politique monétaire", ch:"Politique éco.", def:"Pilotage de la masse monétaire et des taux d'intérêt par la BCE pour stabiliser les prix."},
+  {n:43, notion:"Carré magique", ch:"Politique éco.", def:"Kaldor : 4 objectifs → croissance, emploi, stabilité des prix, équilibre extérieur. Souvent incompatibles."},
+  {n:44, notion:"Multiplicateur keynésien", ch:"Politique éco.", def:"1€ de dépense publique génère plus d'1€ d'activité via les effets en chaîne sur la consommation."},
+  {n:45, notion:"Déficit budgétaire", ch:"Politique éco.", def:"Dépenses > recettes de l'État. Financé par l'emprunt → augmente la dette publique."},
+  {n:46, notion:"Dette publique", ch:"Politique éco.", def:"Accumulation des déficits passés. France ≈ 112% du PIB. Critère Maastricht : ≤ 60%."},
+  {n:47, notion:"Critères de Maastricht", ch:"Politique éco.", def:"Déficit ≤ 3% du PIB et dette ≤ 60% du PIB. Contraignent la politique budgétaire dans l'UE."},
+  {n:48, notion:"Politique de relance", ch:"Politique éco.", def:"Augmenter les dépenses publiques pour stimuler la demande (Keynes). Risque : creuser le déficit."},
+  {n:49, notion:"Stabilisateur automatique", ch:"Politique éco.", def:"Mécanisme qui atténue les fluctuations sans vote : chômage ↑ → allocations ↑ → demande soutenue."},
+  {n:50, notion:"QE", ch:"Politique éco.", def:"Quantitative Easing : la BCE rachète des titres pour injecter des liquidités. Outil non conventionnel."},
+  // CH6
+  {n:51, notion:"Valeur ajoutée", ch:"Entreprise", def:"VA = Production − Consommations intermédiaires. Richesse créée par l'entreprise. Σ VA = PIB."},
+  {n:52, notion:"Destruction créatrice", ch:"Entreprise", def:"Schumpeter : l'innovation détruit les anciennes activités et en crée de nouvelles. Moteur du capitalisme."},
+  {n:53, notion:"Innovation", ch:"Entreprise", def:"Schumpeter : 4 types (produit, procédé, marché, organisationnelle). Crée des rentes temporaires."},
+  {n:54, notion:"Économies d'échelle", ch:"Entreprise", def:"Baisse du coût moyen quand la production augmente. Avantage compétitif des grandes firmes."},
+  {n:55, notion:"Coût marginal", ch:"Entreprise", def:"Coût de production de la dernière unité. L'entreprise maximise son profit quand Cm = Recette marginale."},
+  {n:56, notion:"Autofinancement", ch:"Entreprise", def:"Utilisation des bénéfices non distribués pour financer les investissements. Préserve l'indépendance."},
+  {n:57, notion:"Consommations intermédiaires", ch:"Entreprise", def:"Biens et services achetés et détruits dans le processus de production (matières premières, énergie)."},
+  {n:58, notion:"Coût fixe vs variable", ch:"Entreprise", def:"CF : indépendants de la quantité produite (loyer). CV : varient avec la production (matières premières)."},
+  {n:59, notion:"R&D", ch:"Entreprise", def:"Recherche et Développement : investissements générant innovations → progrès technique → croissance."},
+  {n:60, notion:"Monopole naturel", ch:"Entreprise", def:"Coûts fixes si élevés qu'un seul producteur est plus efficace. Justifie la régulation sectorielle."},
+  // CH7
+  {n:61, notion:"Population active", ch:"Travail", def:"Personnes en emploi + chômeurs. Taux d'activité = pop. active / pop. en âge de travailler."},
+  {n:62, notion:"Chômage (BIT)", ch:"Travail", def:"3 critères : sans emploi + disponible pour travailler + recherche active d'emploi."},
+  {n:63, notion:"Chômage structurel", ch:"Travail", def:"Inadéquation entre compétences des chômeurs et besoins des entreprises. Persiste en croissance."},
+  {n:64, notion:"Chômage frictionnel", ch:"Travail", def:"Inévitable : temps de transition entre deux emplois. Incompressible même en quasi-plein emploi."},
+  {n:65, notion:"Flexibilité du travail", ch:"Travail", def:"Capacité d'adapter l'emploi : quantitative externe (effectifs), interne (horaires), salariale, fonctionnelle."},
+  {n:66, notion:"SMIC", ch:"Travail", def:"Salaire Minimum Interprofessionnel de Croissance. Plancher salarial indexé sur inflation et salaires."},
+  {n:67, notion:"Flexisécurité", ch:"Travail", def:"Modèle danois : forte flexibilité du marché + forte protection des chômeurs + politique active emploi."},
+  {n:68, notion:"Insiders / Outsiders", ch:"Travail", def:"Insiders : travailleurs en CDI stables. Outsiders : précaires (CDD, intérim). Dualisation du marché."},
+  {n:69, notion:"Cotisations sociales", ch:"Travail", def:"Prélèvements sur salaires finançant la protection sociale. Composante du coût du travail."},
+  {n:70, notion:"Halo du chômage", ch:"Travail", def:"Personnes proches du chômage non comptabilisées : découragés, sous-emploi, disponibles sans chercher."},
+  // CH8
+  {n:71, notion:"Coefficient de Gini", ch:"Inégalités", def:"Mesure les inégalités de 0 (égalité) à 1 (inégalité absolue). France ≈ 0,29 après redistribution."},
+  {n:72, notion:"Courbe de Lorenz", ch:"Inégalités", def:"Représentation graphique des inégalités. S'éloigne de la diagonale → inégalités plus fortes."},
+  {n:73, notion:"État-providence", ch:"Inégalités", def:"État qui assure la protection sociale : maladie, vieillesse, chômage, famille. Financement par cotisations/impôts."},
+  {n:74, notion:"Redistribution", ch:"Inégalités", def:"Prélèvements (impôts, cotisations) → transferts (prestations) pour réduire les inégalités."},
+  {n:75, notion:"Pauvreté relative", ch:"Inégalités", def:"Revenu < 60% du revenu médian national. France ≈ 1 100€/mois. Environ 15% des Français."},
+  {n:76, notion:"Pauvreté absolue", ch:"Inégalités", def:"Privation des besoins essentiels (nourriture, eau, logement). Mesurée par la Banque mondiale (<2,15$/jour)."},
+  {n:77, notion:"Impôt progressif", ch:"Inégalités", def:"Taux d'imposition augmente avec le revenu. Plus redistributif qu'un impôt proportionnel."},
+  {n:78, notion:"Égalité des chances", ch:"Inégalités", def:"Vision libérale : mêmes opportunités de départ pour tous, quelle que soit l'origine sociale."},
+  {n:79, notion:"Trappe à pauvreté", ch:"Inégalités", def:"Reprendre un emploi entraîne perte d'allocations → revenu net similaire → désincitation au travail."},
+  {n:80, notion:"RSA", ch:"Inégalités", def:"Revenu de Solidarité Active : prestation sociale garantissant un revenu minimum. Lutte contre la pauvreté."},
+  // Auteurs & concepts transversaux
+  {n:81, notion:"Keynes", ch:"Transversal", def:"Économiste britannique. Préconise la relance budgétaire en récession. Multiplicateur keynésien, demande effective."},
+  {n:82, notion:"Ricardo", ch:"Transversal", def:"Économiste classique. Théorie des avantages comparatifs → fondement du libre-échange."},
+  {n:83, notion:"Schumpeter", ch:"Transversal", def:"Économiste autrichien. Innovation + destruction créatrice = moteur du capitalisme dynamique."},
+  {n:84, notion:"Solow", ch:"Transversal", def:"Nobel d'économie. Modèle de croissance : résidu de Solow = progrès technique, principal moteur LT."},
+  {n:85, notion:"Akerlof", ch:"Transversal", def:"Nobel 2001. 'Marché des citrons' : asymétrie d'information → sélection adverse."},
+  {n:86, notion:"Kaldor", ch:"Transversal", def:"Économiste keynésien. Carré magique : 4 objectifs de politique économique souvent contradictoires."},
+  {n:87, notion:"Balance commerciale", ch:"Transversal", def:"Exportations − Importations. Excédent (>0) ou déficit (<0). Composante de la balance des paiements."},
+  {n:88, notion:"Taux de change", ch:"Transversal", def:"Prix d'une devise par rapport à une autre. Influence la compétitivité des exportations."},
+  {n:89, notion:"Déflation", ch:"Transversal", def:"Baisse généralisée et durable des prix. Dangereux car repousse les achats → spirale récessive."},
+  {n:90, notion:"Stagflation", ch:"Transversal", def:"Situation de stagnation économique + inflation simultanée. Difficile à traiter (années 1970)."},
+  {n:91, notion:"Cycle économique", ch:"Transversal", def:"Fluctuations alternant expansion et récession. Politique économique vise à en atténuer les effets."},
+  {n:92, notion:"Récession", ch:"Transversal", def:"Deux trimestres consécutifs de baisse du PIB. Entraîne chômage, baisse des revenus et de la consommation."},
+  {n:93, notion:"Demande globale", ch:"Transversal", def:"C + I + G + (X−M). Composantes du PIB. Keynes : soutenir la demande globale en récession."},
+  {n:94, notion:"Offre globale", ch:"Transversal", def:"Capacité productive de l'économie. Libéraux : stimuler l'offre via réformes structurelles."},
+  {n:95, notion:"Compétitivité-prix", ch:"Transversal", def:"Capacité à vendre moins cher que les concurrents. Dépend des coûts de production et du taux de change."},
+  {n:96, notion:"Compétitivité hors-prix", ch:"Transversal", def:"Avantages non liés au prix : qualité, innovation, marque, service. Plus durable que la compétitivité-prix."},
+  {n:97, notion:"Revenu disponible", ch:"Transversal", def:"Revenu brut − impôts directs + prestations sociales. Ce que les ménages peuvent consommer ou épargner."},
+  {n:98, notion:"Propension à consommer", ch:"Transversal", def:"Part du revenu consacrée à la consommation. Keynes : plus elle est élevée, plus le multiplicateur est fort."},
+  {n:99, notion:"Zone euro", ch:"Transversal", def:"20 pays de l'UE partageant l'euro. Politique monétaire unique (BCE) mais politique budgétaire nationale."},
+  {n:100, notion:"Traité de Maastricht", ch:"Transversal", def:"1992 : crée l'UE et la monnaie unique. Critères de convergence : déficit ≤3% et dette ≤60% du PIB."}
+];
+
+const bacSubjects = [
+  {
+    q:"Montrez que la croissance économique ne garantit pas le développement.",
+    plan:[
+      "I. La croissance économique, condition nécessaire mais insuffisante",
+      "   A. La croissance : hausse du PIB, richesses supplémentaires",
+      "   B. Les limites : inégalités, concentration, non prise en compte du bien-être",
+      "II. Le développement, un concept plus large",
+      "   A. L'IDH comme mesure plus complète (santé, éducation, revenu)",
+      "   B. Des exemples qui dissocient croissance et développement"
+    ],
+    notions:["PIB","IDH","Inégalités","Croissance","Développement","Paradoxe d'Easterlin"],
+    correction:"Il faut montrer d'abord que la croissance est nécessaire (elle fournit des ressources), puis développer ses limites : elle peut s'accompagner d'inégalités croissantes, de dégradations environnementales, sans améliorer le bien-être de tous. Citer l'IDH, les exemples de pays pétroliers à fort PIB/faible IDH."
+  },
+  {
+    q:"En quoi les échanges internationaux sont-ils source de gains mais aussi de tensions ?",
+    plan:[
+      "I. Les gains des échanges internationaux",
+      "   A. Avantages comparatifs (Ricardo) : spécialisation → gains d'efficience",
+      "   B. Croissance des débouchés, baisse des prix, transferts technologiques",
+      "II. Les tensions générées par la mondialisation",
+      "   A. Inégalités entre pays et au sein des pays",
+      "   B. Dumping, délocalisations, crises financières contagieuses"
+    ],
+    notions:["Avantage comparatif","Libre-échange","FMN","IDE","Dumping","Inégalités"],
+    correction:"Le libre-échange génère des gains à l'échange via la spécialisation (Ricardo). Mais il crée aussi des gagnants (consommateurs, firmes exportatrices) et des perdants (travailleurs des industries concurrencées). Risques : dumping social/fiscal, crises financières contagieuses, désindustrialisation."
+  },
+  {
+    q:"Comment l'État peut-il corriger les défaillances du marché ?",
+    plan:[
+      "I. Les défaillances du marché qui justifient l'intervention",
+      "   A. Externalités, biens publics, asymétries d'information",
+      "   B. Monopoles et positions dominantes",
+      "II. Les instruments de l'État pour corriger ces défaillances",
+      "   A. Réglementation, fiscalité (taxe Pigouvienne), subventions",
+      "   B. Production directe de biens publics, autorités de régulation"
+    ],
+    notions:["Externalité","Bien public","Asymétrie info","Taxe Pigouvienne","CPP","AMF","Régulation"],
+    correction:"Présenter les 3 types de défaillances (externalités, biens publics, asymétrie d'info). Pour chaque défaillance, exposer l'instrument adapté. Montrer que l'État ne remplace pas le marché mais corrige ses imperfections. Exemples : taxe carbone, vaccins, étiquetage obligatoire."
+  },
+  {
+    q:"Montrez que la politique de relance keynésienne a des limites.",
+    plan:[
+      "I. Le mécanisme de la relance keynésienne",
+      "   A. Multiplicateur : 1€ de dépense → plus d'1€ d'activité",
+      "   B. Soutien à la demande, réduction du chômage conjoncturel",
+      "II. Les limites de la relance",
+      "   A. Creusement du déficit et de la dette publique (critères Maastricht)",
+      "   B. Risque d'inflation, effet d'éviction, contrainte européenne"
+    ],
+    notions:["Multiplicateur","Relance","Déficit","Dette","Maastricht","Inflation","Keynes"],
+    correction:"Expliquer le mécanisme du multiplicateur. Puis développer les limites : l'efficacité dépend de la propension à consommer, de l'effet d'éviction (dépenses publiques évincent investissement privé), de l'ouverture (fuites vers les importations), des contraintes UE (PSC)."
+  },
+  {
+    q:"La redistribution permet-elle de réduire efficacement les inégalités ?",
+    plan:[
+      "I. Les mécanismes de redistribution et leurs effets",
+      "   A. Redistribution verticale via impôt progressif",
+      "   B. Prestations sociales et services publics : réduction des inégalités",
+      "II. Les limites de la redistribution",
+      "   A. Trappas à pauvreté, effets désincitatifs",
+      "   B. Inégalités de patrimoine persistent malgré la redistribution"
+    ],
+    notions:["Gini","Redistribution","État-providence","Impôt progressif","Trappe à pauvreté","Inégalités patrimoine"],
+    correction:"Montrer que la redistribution réduit significativement le Gini (de ~0,50 à ~0,29 en France). Mais montrer ses limites : elle n'agit pas sur les inégalités de patrimoine, peut créer des trappes à pauvreté, et les inégalités persistent au-delà de la redistribution."
+  },
+  {
+    q:"Quel est le rôle de la BCE dans la régulation de l'économie européenne ?",
+    plan:[
+      "I. La BCE, garante de la stabilité monétaire",
+      "   A. Objectif : inflation ≈ 2% via taux directeurs",
+      "   B. Indépendance institutionnelle et crédibilité",
+      "II. Une politique élargie face aux crises",
+      "   A. Outils non conventionnels : QE, LTRO",
+      "   B. Limites : ne peut résoudre seule les crises économiques"
+    ],
+    notions:["BCE","Taux directeur","Inflation","QE","Politique monétaire","Zone euro","Indépendance"],
+    correction:"Présenter l'objectif principal de la BCE (stabilité des prix) et son outil principal (taux directeurs). Montrer comment elle agit en période de crise via le QE. Discuter ses limites : elle ne peut pas agir sur le chômage directement, sa politique est unique pour 20 pays différents."
+  },
+  {
+    q:"En quoi le chômage est-il un phénomène multidimensionnel difficile à résorber ?",
+    plan:[
+      "I. Les différentes formes de chômage aux causes distinctes",
+      "   A. Frictionnel (inévitable), structurel (inadéquation), conjoncturel (récession)",
+      "   B. Technologique et la question de l'automatisation",
+      "II. Des politiques adaptées mais aux effets limités",
+      "   A. Politiques actives (formation, flexisécurité)",
+      "   B. Tensions entre flexibilité et sécurité"
+    ],
+    notions:["Chômage BIT","Chômage structurel","Flexibilité","SMIC","Flexisécurité","Dualisation"],
+    correction:"Distinguer clairement les 4 types de chômage et leurs causes. Montrer que chaque type nécessite une politique adaptée. Les politiques actives (formation, aide à la mobilité) traitent le structurel ; la relance traite le conjoncturel. La flexisécurité danoise comme modèle à discuter."
+  }
+];
+
+// ===== NAVIGATION =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id)?.classList.add('active');
+  document.querySelector(`.sidebar a[onclick="showPage('${id}')"]`)?.classList.add('active');
+  // Close sidebar on mobile
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  window.scrollTo(0, 0);
+  updateProgress();
+  if (id === 'quiz') initQuiz();
+  if (id === 'flashcards') renderFlashcards();
+  if (id === 'bac') renderBac();
+}
+
+function updateProgress() {
+  const pages = ['home','programme','ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','quiz','flashcards','express','bac'];
+  const active = document.querySelector('.page.active')?.id.replace('page-','');
+  const idx = pages.indexOf(active);
+  document.getElementById('progressFill').style.width = ((idx+1)/pages.length*100) + '%';
+}
+
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+});
+document.getElementById('overlay').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+});
+
+// ===== TABS =====
+function switchTab(btn, contentId) {
+  const parent = btn.closest('.fiche-body');
+  parent.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+  parent.querySelectorAll('.ctab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  parent.querySelector('#' + contentId)?.classList.add('active');
+}
+
+function switchExpress(btn, contentId) {
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.express-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(contentId)?.classList.add('active');
+}
+
+// ===== QUIZ =====
+let currentQuiz = [];
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function getAllQuiz() {
+  return Object.values(quizData).flat();
+}
+
+function loadQuiz() {
+  const ch = document.getElementById('quizChapterSelect').value;
+  if (ch === 'all') {
+    currentQuiz = getAllQuiz().sort(() => Math.random() - 0.5);
+  } else {
+    currentQuiz = [...(quizData[ch] || [])].sort(() => Math.random() - 0.5);
+  }
+  currentQ = 0; score = 0;
+  renderQuestion();
+}
+
+function initQuiz() {
+  loadQuiz();
+}
+
+function renderQuestion() {
+  const container = document.getElementById('quizContainer');
+  if (currentQ >= currentQuiz.length) {
+    container.innerHTML = `
+      <div class="quiz-score">
+        <div class="score-num">${score}/${currentQuiz.length}</div>
+        <p>${getScoreMsg(score, currentQuiz.length)}</p>
+        <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;">
+          <button class="btn btn-primary" onclick="loadQuiz()">Recommencer</button>
+          <button class="btn btn-secondary" onclick="showPage('programme')">Fiches de cours</button>
+        </div>
+      </div>`;
+    return;
+  }
+  answered = false;
+  const q = currentQuiz[currentQ];
+  const letters = ['A','B','C','D'];
+  container.innerHTML = `
+    <div class="quiz-progress">
+      <span>Question ${currentQ+1} / ${currentQuiz.length}</span>
+      <span>Score : ${score} ✓</span>
+    </div>
+    <div class="quiz-bar"><div class="quiz-fill" style="width:${(currentQ/currentQuiz.length*100)}%"></div></div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o,i) => `
+        <button class="quiz-opt" onclick="selectAnswer(${i})" id="opt-${i}">
+          <div class="circle">${letters[i]}</div>
+          ${o}
+        </button>`).join('')}
+    </div>
+    <div class="quiz-expl" id="quizExpl">${q.expl}</div>
+    <div class="quiz-nav" id="quizNav"></div>`;
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = currentQuiz[currentQ];
+  document.querySelectorAll('.quiz-opt').forEach((btn, i) => {
+    btn.style.pointerEvents = 'none';
+    if (i === q.a) btn.classList.add('correct');
+    if (i === idx && idx !== q.a) btn.classList.add('wrong');
+  });
+  if (idx === q.a) score++;
+  document.getElementById('quizExpl').style.display = 'block';
+  document.getElementById('quizNav').innerHTML = `
+    <button class="btn btn-primary" onclick="nextQuestion()">
+      ${currentQ + 1 < currentQuiz.length ? 'Question suivante →' : 'Voir le résultat'}
+    </button>`;
+}
+
+function nextQuestion() {
+  currentQ++;
+  renderQuestion();
+}
+
+function getScoreMsg(s, t) {
+  const p = s/t;
+  if (p >= 0.9) return "🏆 Excellent ! Tu maîtrises parfaitement ce chapitre !";
+  if (p >= 0.7) return "👍 Très bien ! Encore quelques révisions et c'est parfait.";
+  if (p >= 0.5) return "📚 Bien, mais relis les fiches pour consolider.";
+  return "💪 Continue à réviser ! Les fiches t'aideront à progresser.";
+}
+
+// ===== FLASHCARDS =====
+function renderFlashcards(filter = '') {
+  const grid = document.getElementById('flashcardsGrid');
+  const data = filter ? flashcardsData.filter(f => f.notion.toLowerCase().includes(filter.toLowerCase()) || f.def.toLowerCase().includes(filter.toLowerCase()) || f.ch.toLowerCase().includes(filter.toLowerCase())) : flashcardsData;
+  grid.innerHTML = data.map(f => `
+    <div class="flashcard" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="card-front">
+          <div class="card-num">N°${f.n} · ${f.ch}</div>
+          <div class="notion">${f.notion}</div>
+          <div class="hint">Clique pour la définition</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">${f.notion}</div>
+          <div class="def">${f.def}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterFlash() {
+  renderFlashcards(document.getElementById('flashSearch').value);
+}
+
+// ===== BAC =====
+function renderBac() {
+  const container = document.getElementById('bacSubjects');
+  if (container.innerHTML) return;
+  container.innerHTML = bacSubjects.map((s, i) => `
+    <div class="bac-subject">
+      <div class="bac-subject-header" onclick="toggleBac(this)">
+        <div class="q"><span style="color:var(--accent);font-weight:700;margin-right:10px;">Sujet ${i+1}</span>${s.q}</div>
+        <div class="chevron">▶</div>
+      </div>
+      <div class="bac-subject-body">
+        <div class="plan-section">
+          <h4>📋 Plan attendu</h4>
+          ${s.plan.map(p => `<div class="plan-item">${p}</div>`).join('')}
+        </div>
+        <div class="plan-section">
+          <h4>🔑 Notions à mobiliser</h4>
+          <div class="keywords-grid">${s.notions.map(n => `<div class="kw">${n}</div>`).join('')}</div>
+        </div>
+        <div class="plan-section">
+          <h4>✅ Éléments de correction</h4>
+          <div class="mecanism-box"><p style="font-size:13.5px;color:var(--text2);line-height:1.7;">${s.correction}</p></div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleBac(header) {
+  header.classList.toggle('open');
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+// Init
+showPage('home');
+</script>
+</body>
+</html>
